@@ -79,7 +79,8 @@
   style.textContent = '.joyBurst{animation:joyBurst 3.2s ease-out infinite;opacity:0}.joySway{animation:joySway 4s ease-in-out infinite alternate}.joyFall{animation:joyFall 8s linear infinite}.joyRise{animation:joyRise 10s ease-in infinite}.joyTwinkle{animation:joyTwinkle 2.6s ease-in-out infinite alternate}.joyRow{animation:joyRow 9s ease-in-out infinite alternate}' +
     '@keyframes joyBurst{0%{scale:.1;opacity:0}15%{opacity:1}60%{scale:1;opacity:.9}100%{scale:1.15;opacity:0}}@keyframes joySway{from{rotate:-4deg}to{rotate:4deg}}@keyframes joyFall{from{translate:0 -10px}to{translate:-26px 214px}}@keyframes joyRise{from{translate:0 60px;opacity:0}20%{opacity:1}to{translate:14px -190px;opacity:.7}}@keyframes joyTwinkle{from{opacity:.25}to{opacity:1}}@keyframes joyRow{from{translate:-26px 0}to{translate:26px 0}}' +
     '#joyNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;z-index:2147483000;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:11px 12px 11px 18px;border-radius:12px;background:#14294a;color:#fff;font:15px/1.45 "Helvetica Neue",Lato,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 14px 40px -10px #0b1f4588}#joyNote button{flex:none;border:0;border-radius:8px;padding:5px 10px;background:#ffffff24;color:#fff;font:inherit;font-size:13px;cursor:pointer}#joyNote button:hover{background:#ffffff3d}@media(max-width:820px){#joyNote{bottom:calc(72px + env(safe-area-inset-bottom))}}' +
-    '@media(prefers-reduced-motion:reduce){[class^=joy]{animation:none!important;opacity:1}}'
+    '.main .barActions{position:relative}.main .barActions>.joyCharm{order:-1;position:relative;flex:none;width:44px;height:36px;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;z-index:3}.joyCharm svg{position:absolute;left:0;top:-17px;width:44px;height:66px;overflow:visible;transform-origin:22px 0;animation:joySway 3.6s ease-in-out infinite alternate}.phoneWorth{position:relative}.phoneWorth>.joyCharm{position:absolute;right:16px;top:0;width:54px;height:78px;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;z-index:2}.phoneWorth>.joyCharm svg{top:0;width:54px;height:81px;transform-origin:27px 0}' +
+    '@media(prefers-reduced-motion:reduce){.joyCharm svg{animation:none}[class^=joy]{animation:none!important;opacity:1}}'
   document.head.append(style)
   let timer
   function say(text, off) {
@@ -89,7 +90,7 @@
     if (off) {
       const b = document.createElement('button')
       b.textContent = '关掉装饰'
-      b.onclick = () => { try { localStorage.setItem('joy', 'off') } catch {} document.querySelectorAll('g.joy').forEach(g => g.remove()); note.remove() }
+      b.onclick = () => { try { localStorage.setItem('joy', 'off') } catch {} document.querySelectorAll('g.joy,.joyCharm').forEach(g => g.remove()); note.remove() }
       note.append(b)
     }
     document.body.append(note)
@@ -107,18 +108,52 @@
       el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + ((i % 7 - 3) * 24) + 'px,' + (innerHeight + 60) + 'px) rotate(' + (i % 2 ? 540 : -420) + 'deg)', opacity: .9 }], { duration: 1700 + i % 6 * 260, delay: i % 11 * 55, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' }).onfinish = () => el.remove()
     }
   }
+  // Money hangs one small charm for the season. Each has a drawing (44 × 66), what falls, and a line.
+  const flake = at(6, i => '<path d="M22 40V23M22 29l-4-4M22 29l4-4" transform="rotate(' + i * 60 + ' 22 40)"/>')
+  const charms = {
+    newyear: ['<circle cx="22" cy="40" r="17" fill="#22418f"/><circle cx="22" cy="40" r="13.5" fill="#fff"/><path d="M22 40V30.5M22 40l-3.5-8" stroke="#22418f" stroke-width="2.6" stroke-linecap="round"/><path d="M22 28.5v1.5M33.5 40H32M22 51.5V50M10.5 40H12" stroke="#e0a21b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="40" r="1.8" fill="#e0a21b"/>', ['🎆', '🪙', '🎉'], '新的一年，净资产和快乐一起涨。', 'May your net worth and your mood both go up.'],
+    spring: ['<rect x="8" y="21" width="28" height="39" rx="4" fill="#d8322a"/><path d="M8 25a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v3q-14 11-28 0Z" fill="#b8241e"/><circle cx="22" cy="34" r="6.5" fill="#f7c948"/><path d="M19.5 31.5h5v5h-5Z" fill="none" stroke="#b8241e" stroke-width="1.5"/><path d="M15 48h14M17 53h10" stroke="#f7c948" stroke-width="2" stroke-linecap="round"/>', ['🧧', '🪙'], '恭喜发财，红包拿来。', 'Wishing you a prosperous year. Red envelopes, please.'],
+    lantern: ['<path d="M16 23h12M16 52h12" stroke="#e0a21b" stroke-width="4" stroke-linecap="round"/><ellipse cx="22" cy="37.5" rx="18" ry="13.5" fill="#e2392f"/><path d="M15.5 25q-6 12.5 0 25M28.5 25q6 12.5 0 25M22 24v27" stroke="#f7b733" stroke-width="1.6" fill="none"/><path d="M18 55v7M22 55v9M26 55v7" stroke="#e0a21b" stroke-width="1.8" stroke-linecap="round"/>', ['🏮', '🪙'], '团团圆圆，收支平衡。', 'Round lantern, round numbers, balanced books.'],
+    valentine: ['<path d="M22 59C-4 41 6 20 22 32 38 20 48 41 22 59Z" fill="#ec5474"/><path d="M12.5 33q-4 3-2.5 8" stroke="#ffc2ce" stroke-width="2.8" stroke-linecap="round" fill="none"/>', ['🌹', '💝'], '今天的花，记在“值得”这一类。', 'File the flowers under “worth it”.'],
+    dragon: ['<path d="M22 23q5 0 8 5l11 18q4 9-6 10-13 2-26 0-10-1-6-10l11-18q3-5 8-5Z" fill="#4f9a57"/><path d="M22 23q5 0 8 5l11 18q4 9-6 10Q30 40 22 23Z" fill="#397c45"/><path d="M22 23q-5 0-8 5L3 46q-3 7 2 9.3Q18 44 22 23Z" fill="#6cb870"/><path d="M8 38q14 7 28 0M5 45.5q17 7 34 0" stroke="#fff3d2" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 41q-7-6-7-1t7 1q7-6 7-1t-7 1l-4 7M22 41l4 7" stroke="#e2483d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', ['#3f8f52', '🪙', '#5fb06f'], '粽子不记账，吃了才算数。', 'Zongzi are off the books. Eat first.'],
+    july4: ['<path d="m22 20 5.6 12.4 13.4 1.5-10 9.100 2.8 13.3L22 49.5l-11.8 6.8L13 43 3 33.9l13.4-1.5Z" fill="#d63b4a"/><path d="m22 28 3.3 7.3 7.9.9-5.9 5.3 1.7 7.8-7-4-7 4 1.7-7.8-5.9-5.3 7.9-.9Z" fill="#fff"/><circle cx="22" cy="40" r="3.6" fill="#2d58c4"/>', ['🎆', '#d63b4a', '#2d58c4'], '看烟花免费，今晚零支出。', 'Fireworks are free. Zero spending tonight.'],
+    qixi: ['<circle cx="22" cy="40" r="18" fill="#2a2f6e"/><path d="M8 47Q22 30 37 32" stroke="#a9b4ff" stroke-width="2.2" fill="none" stroke-dasharray=".1 4.2" stroke-linecap="round"/><path d="m13 29 1.9 4.100 4.100 1.9-4.100 1.9L13 41l-1.9-4.100L7 35l4.100-1.9Zm18 11 1.9 4.100 4.100 1.9-4.100 1.9L31 52l-1.9-4.100L25 46l4.100-1.9Z" fill="#ffe79a"/>', ['⭐', '✨'], '陪你看星星，这笔不用记账。', 'Stargazing together. Nothing to record.'],
+    moon: ['<path d="M22 21q5-3 8 2 6-1 7 5 5 3 2 8 3 5-2 8 0 6-7 6-3 5-8 2-5 3-8-2-7 0-7-6-5-3-2-8-3-5 2-8 1-6 7-5 3-5 8-2Z" fill="#c9822f"/><circle cx="22" cy="36.5" r="12.5" fill="#e3a650"/><path d="M22 28v17M13.5 36.5h17M16 30.5l12 12M28 30.5l-12 12" stroke="#b06d20" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="36.5" r="3.8" fill="#ffe08a"/>', ['🥮', '🪙'], '月亮圆了，钱包也圆了。', 'Full moon, full wallet.'],
+    halloween: ['<path d="M22 27q0-7 6-7" stroke="#4d7a3c" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="42" rx="19" ry="15.5" fill="#e9731c"/><ellipse cx="22" cy="42" rx="9" ry="15.5" fill="#f79240"/><path d="m11 39 4.5-6 4 6ZM24.5 39l4-6 4.5 6ZM11 45q11 11 22 0l-4.5 1-3 3-3.5-2.6L18.5 49l-3-3Z" fill="#40210c"/>', ['🎃', '🍬'], '不给糖，就查你的账。', 'Trick, treat or audit.'],
+    thanks: ['<path d="m22 20 4 9 7-3-2 8 9 1-6 7 4 5-10 1 1 6-7-4-7 4 1-6-10-1 4-5-6-7 9-1-2-8 7 3Z" fill="#d9632c"/><path d="M22 28v34M22 40l-7-4M22 46l8-5" stroke="#9c3d15" stroke-width="1.9" stroke-linecap="round" fill="none"/>', ['🍁', '🍂'], '最值的支出，都花在别人身上。', 'The best spending went to other people.'],
+    christmas: ['<rect x="6" y="33" width="32" height="25" rx="3" fill="#cf3440"/><rect x="4" y="27" width="36" height="9" rx="2.5" fill="#e64c57"/><path d="M19 27h6v31h-6Z" fill="#ffd66b"/><path d="M22 27q-13-1-10-7 4-5 10 7 6-12 10-7 3 6-10 7Z" fill="none" stroke="#ffd66b" stroke-width="3" stroke-linejoin="round"/>', ['🎁', '🪙', '❄️'], '圣诞老人已到账，分类：礼物。', 'Santa has posted. Category: gifts.'],
+    winter: ['<circle cx="22" cy="40" r="18.5" fill="#dcecff"/><g stroke="#3f7fd6" stroke-width="2.3" stroke-linecap="round" fill="none">' + flake + '</g>', ['❄️', '🪙'], '雪天宜存钱，忌逛购物车。', 'Snow day. Good for saving, bad for shopping carts.'],
+  }
+  function hang() {
+    const [art, falls, zh, en] = charms[festival] || []
+    if (!art || quiet()) return
+    const card = document.querySelector('.phoneWorth'), phone = card?.offsetParent != null
+    const host = phone ? card : document.querySelector('.worthFigures') && document.querySelector('.main .barActions')
+    if (!host || host.querySelector(':scope > .joyCharm')) return
+    document.querySelectorAll('.joyCharm').forEach(x => x.remove())
+    const b = document.createElement('button')
+    b.type = 'button'; b.className = 'joyCharm' + (phone ? ' onCard' : '')
+    b.setAttribute('aria-label', english ? 'Holiday charm' : '节日挂件')
+    b.innerHTML = '<svg viewBox="0 0 44 66" aria-hidden="true"><path d="M22 0V24" stroke="' + (phone ? '#ffffffb0' : '#8fa6cc') + '" stroke-width="1.5"/>' + art + '</svg>'
+    b.onclick = event => {
+      event.stopPropagation()
+      if (!still) b.firstChild.animate([{ rotate: '0deg' }, { rotate: '22deg' }, { rotate: '-17deg' }, { rotate: '10deg' }, { rotate: '-5deg' }, { rotate: '0deg' }], { duration: 1300, easing: 'ease-in-out' })
+      rain(falls); say(english ? en : zh)
+    }
+    host.prepend(b)
+  }
   let cheers = 0
   const praise = ['做完一件，去弹会儿琴吧。', '漂亮，这球直接得分。', '又滑下来一条道。', '今天的你，值得一顿火锅。']
   const joy = {
     festival, night, greeting, decorate, say, rain,
     done(item) { if (quiet()) return; rain(['#245edb', '#ffd23f', '#ef5a78', '#39aedc']); say(item.ddl ? '火灭了：' + item.title : praise[cheers++ % praise.length]) },
-    income() { if (quiet()) return; rain(['🪙', '💰']); say('又进账了，今晚的火锅加份毛肚。') },
+    income() { if (quiet()) return; rain(charms[festival]?.[1] || ['🪙', '💰']); say('又进账了，今晚的火锅加份毛肚。') },
   }
   window.joy = joy
   const start = () => {
     document.documentElement.classList.toggle('night', night && !quiet())
-    decorate()
-    new MutationObserver(() => decorate()).observe(document.body, { childList: true, subtree: true })
+    decorate(); hang()
+    new MutationObserver(() => { decorate(); hang() }).observe(document.body, { childList: true, subtree: true })
     const line = document.getElementById('hello')
     if (line) line.textContent = greeting()
     else if (!quiet()) { const key = 'joy.hello', day = now.toDateString(); let seen; try { seen = sessionStorage.getItem(key) === day; sessionStorage.setItem(key, day) } catch {} if (!seen) setTimeout(() => document.getElementById('joyNote') || say(greeting(), true), 1600) }
