@@ -1071,6 +1071,10 @@ async function flush() {
       if (verify.rev !== rev || changes(snapshot, verify.data).length) throw Error('请刷新后核对完整流水')
       toast('已读回并逐条核对 · r' + rev)
     }
+    const known = new Set(saved.tx.map((t) => t.id)), incomes = new Set(snapshot.accounts.filter((a) => a.type === 'income').map((a) => a.id))
+    const added = snapshot.tx.filter((t) => !known.has(t.id))
+    // One new entry is a person recording income. Many at once is an import.
+    if (saved.tx.length && added.length === 1 && !added[0].reverses && added[0].lines.some((l) => +l.amount < 0 && incomes.has(l.account))) window.joy?.income()
     saved = snapshot
     logs.unshift({ rev, stamp: new Date().toISOString(), summary: result.summary })
   } catch (e) {

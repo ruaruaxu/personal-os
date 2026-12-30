@@ -1,25 +1,27 @@
-// A fictional ledger: one graduate student, two currencies, eighteen months.
+// A joke ledger. Nobody has this much money, least of all a graduate student.
 import { blank } from './model.js'
-import { demoInvestments } from './investments.js'
+import { recordTrade } from './investments.js'
 import { demoWealth } from './wealth.js'
+import { report } from './ledger.js'
+const FORTUNE = 88888888.88
 export function chartOfAccounts() {
   const db = blank()
   db.members = [{ id: 'me', name: '我' }]
   const account = (id, name, type, kind, currency = 'USD', x = {}) => ({ id, name, type, kind, currency, owner: 'me', ...x })
   db.accounts = [
-    account('bank', 'Chase · 日常', 'asset', '银行', 'USD', { debitFace: 'fog' }),
-    account('save', 'Chase · 储蓄', 'asset', '银行', 'USD', { debitFace: 'redwood' }),
-    account('cash', '现金', 'asset', '现金'),
-    account('broker', 'Fidelity · 现金', 'asset', '证券'),
-    account('cmb', '招商银行 · 一卡通', 'asset', '银行', 'CNY', { debitFace: 'poppy' }),
+    account('bank', 'Chase · 零花钱', 'asset', '银行', 'USD', { debitFace: 'fog' }),
+    account('save', 'Chase · 压箱底', 'asset', '银行', 'USD', { debitFace: 'redwood' }),
+    account('cash', '枕头底下', 'asset', '现金'),
+    account('broker', 'Fidelity · 子弹', 'asset', '证券'),
+    account('cmb', '招商银行 · 火锅基金', 'asset', '银行', 'CNY', { debitFace: 'poppy' }),
     account('alipay', '支付宝', 'asset', '电子钱包', 'CNY'),
-    account('card', 'Chase · 旅行卡', 'liability', '信用卡', 'USD', { statementDay: 12, repayDay: 7, cardInfo: { face: 'tide', bank: 'bank', limit: 900000 } }),
-    account('due', '应收款', 'asset', '应收款'),
+    account('card', 'Chase · 随便刷', 'liability', '信用卡', 'USD', { statementDay: 12, repayDay: 7, cardInfo: { face: 'tide', bank: 'bank', limit: 100000000 } }),
+    account('due', '朋友欠我的饭', 'asset', '应收款'),
     account('opening', '期初净资产', 'equity', '期初'), account('openingCny', '期初净资产 · 人民币', 'equity', '期初', 'CNY'),
-    account('salary', '助研工资', 'income', '工资'), account('award', '奖学金', 'income', '奖学金'), account('interest', '利息收入', 'income', '利息'),
+    account('salary', '助研工资', 'income', '工资'), account('award', '比赛奖金', 'income', '奖学金'), account('interest', '利息收入', 'income', '利息'),
     account('food', '餐饮', 'expense', '餐饮'), account('home', '住房', 'expense', '住房'), account('travel', '交通出行', 'expense', '交通'),
-    account('sport', '运动休闲', 'expense', '运动'), account('shop', '生活购物', 'expense', '购物'), account('misc', '其他费用', 'expense', '其他'),
-    account('gift', '家人与礼物', 'expense', '礼物', 'CNY'), account('foodCny', '国内餐饮', 'expense', '餐饮', 'CNY'),
+    account('sport', '网球和滑雪', 'expense', '运动'), account('shop', '唱片和琴谱', 'expense', '购物'), account('misc', '请客', 'expense', '其他'),
+    account('gift', '家人与礼物', 'expense', '礼物', 'CNY'), account('foodCny', '国内火锅', 'expense', '餐饮', 'CNY'),
   ]
   return db
 }
@@ -28,55 +30,75 @@ export function demo(today) {
   const two = n => String(n).padStart(2, '0')
   const month = n => { const d = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1 + n, 1)); return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) }
   const on = (n, day) => month(n) + '-' + two(day)
-  const post = (date, memo, dr, cr, v, flow = 'operating', x = {}) => {
+  const post = (date, memo, dr, cr, v, flow = 'operating', { pay, ...x } = {}) => {
     if (date > today) return
-    db.tx.push({ id: 'd' + db.tx.length, date, memo, project: '', flow, ...x, lines: [{ account: dr, amount: (+v).toFixed(2) }, { account: cr, amount: (-(x.pay ?? v)).toFixed(2) }] })
-    delete db.tx.at(-1).pay
+    db.tx.push({ id: 'd' + db.tx.length, date, memo, project: '', flow, ...x, lines: [{ account: dr, amount: (+v).toFixed(2) }, { account: cr, amount: (-(pay ?? v)).toFixed(2) }] })
   }
-  const first = -17, charges = []
-  const charge = (date, memo, to, v, x) => { if (date <= today) { charges.push([date, v]); post(date, memo, to, 'card', v, 'operating', x) } }
-  post(on(first, 1), '期初存款', 'bank', 'opening', 5200, 'opening')
-  post(on(first, 1), '期初储蓄', 'save', 'opening', 11800, 'opening')
-  post(on(first, 1), '期初现金', 'cash', 'opening', 180, 'opening')
-  post(on(first, 1), '证券账户期初', 'broker', 'opening', 5200, 'opening')
-  post(on(first, 1), '期初人民币', 'cmb', 'openingCny', 26000, 'opening')
-  post(on(first, 1), '期初余额宝', 'alipay', 'openingCny', 3200, 'opening')
+  const first = -17, start = on(first, 1), charges = []
+  const charge = (date, memo, to, v) => { if (date <= today) { charges.push([date, v]); post(date, memo, to, 'card', v) } }
+  post(start, '期初零花钱', 'bank', 'opening', 1200000, 'opening')
+  post(start, '期初枕头底下', 'cash', 'opening', 8888, 'opening')
+  post(start, '期初子弹', 'broker', 'opening', 36000000, 'opening')
+  post(start, '期初火锅基金', 'cmb', 'openingCny', 6660000, 'opening')
+  post(start, '期初支付宝', 'alipay', 'openingCny', 88888, 'opening')
   for (let n = first; n <= 0; n++) {
-    const i = n - first, wave = [0, 9, -6, 14, 3, -11, 7][i % 7], m = +month(n).slice(5)
-    post(on(n, 1), '房租', 'home', 'bank', 1480)
-    post(on(n, 3), '网费与水电', 'home', 'bank', 96 + (i % 4) * 7)
-    charge(on(n, 2), 'Berkeley Bowl', 'food', 74.6 + wave)
+    const i = n - first, wave = [0, 90, -60, 140, 30, -110, 70][i % 7], m = +month(n).slice(5)
+    post(on(n, 1), '山顶小屋物业费', 'home', 'bank', 8600)
+    charge(on(n, 2), '全组火锅，加份毛肚', 'misc', 1888 + wave)
     charge(on(n, 5), 'Blue Bottle Coffee', 'food', 6.75)
-    charge(on(n, 8), '地铁充值', 'travel', 40)
-    charge(on(n, 9), 'Trader Joe’s', 'food', 58.2 + wave)
-    charge(on(n, 11), '抱石馆月卡', 'sport', 89)
-    charge(on(n, 14), '和朋友吃拉面', 'food', 31.4 + (i % 3) * 6)
-    charge(on(n, 16), 'Berkeley Bowl', 'food', 69.9 - wave)
-    charge(on(n, 18), '旧书店', 'shop', 22.5 + (i % 5) * 8)
-    post(on(n, 20), '陶艺课', 'sport', 'bank', 120)
-    charge(on(n, 22), 'Trader Joe’s', 'food', 61.3 + wave)
-    charge(on(n, 24), 'Philz Coffee', 'food', 7.25)
+    charge(on(n, 8), '坐地铁', 'travel', 40)
+    charge(on(n, 9), '草地场包一下午', 'sport', 2600 + wave)
+    charge(on(n, 11), 'Berkeley Bowl', 'food', 486 + wave)
+    charge(on(n, 14), '包场重看《一一》', 'misc', 4800)
+    charge(on(n, 18), '旧书店整面墙', 'shop', 3200 + (i % 5) * 260)
+    post(on(n, 20), '钢琴课', 'shop', 'bank', 480)
+    charge(on(n, 22), '黑胶唱片', 'shop', 668 + wave)
     post(on(n, 25), '助研工资', 'bank', 'salary', 3390 + Math.floor(i / 12) * 110)
-    post(on(n, 26), '存一笔', 'save', 'bank', 450, 'transfer')
-    post(on(n, 28), '储蓄利息', 'save', 'interest', (38 + i * 1.6).toFixed(2))
-    if (m === 9 || m === 1) post(on(n, 10), '研究奖学金', 'bank', 'award', 2400)
-    if (i % 3 === 1) post(on(n, 12), '汇给国内账户', 'cmb', 'bank', 2130, 'transfer', { pay: 300, fx: '7.1' })
-    if (i % 2) post(on(n, 15), '给爸妈买水果', 'gift', 'alipay', 128 + (i % 4) * 20)
-    if (i % 4 === 2) post(on(n, 6), '支付宝充值', 'alipay', 'cmb', 600, 'transfer')
-    if (i % 6 === 4) charge(on(n, 19), '周末去太浩湖', 'travel', 286)
-    if (i % 5 === 3) charge(on(n, 21), '换季衣服', 'shop', 148.5)
+    post(on(n, 28), '利息', 'save', 'interest', 96000 + i * 1700)
+    if (m === 12 || m <= 3) charge(on(n, 16), '雪场缆车整条买下一天', 'sport', 26000)
+    if (m === 7) charge(on(n, 6), '温网中央球场的好位子', 'sport', 18800)
+    if (m === 9) post(on(n, 10), '业余网球赛冠军', 'bank', 'award', 200)
+    if (i % 3 === 1) post(on(n, 12), '给火锅基金续杯', 'cmb', 'bank', 710000, 'transfer', { pay: 100000, fx: '7.1' })
+    if (i % 2) post(on(n, 15), '给爸妈买水果', 'gift', 'alipay', 388 + (i % 4) * 20)
+    if (i % 4 === 2) post(on(n, 6), '成都连吃三天', 'foodCny', 'cmb', 6888)
     // The bill closed on the 12th of last month is paid in full on the 5th.
     const owed = charges.filter(([d]) => d > on(n - 2, 12) && d <= on(n - 1, 12)).reduce((s, [, v]) => s + v, 0)
-    if (owed) post(on(n, 5), '还信用卡', 'card', 'bank', owed.toFixed(2), 'transfer')
+    if (owed) post(on(n, 5), '还信用卡', 'card', 'bank', owed, 'transfer')
   }
   charge(today, '早餐可颂', 'food', 5.5)
   db.rates = Array.from({ length: 19 }, (_, i) => ({ id: 'fx' + i, date: on(first - 1 + i, 1), rate: String([7.12, 7.1, 7.09, 7.11, 7.08, 7.06][i % 6]) }))
-  const plan = (id, name, day, amount) => ({ id: 'cash-plan-' + id, name, date: on(on(0, day) > today ? 0 : 1, day), repeat: 'month', amount, currency: 'USD', owner: 'me', skip: [] })
-  db.settings.push(plan('rent', '房租', 1, -148000), plan('pay', '助研工资', 25, 350000), plan('class', '陶艺课', 20, -12000))
-  const limit = (id, name, amount, category) => ({ id, name, period: 'daily', cycle: 'month', start: on(first, 1), amount, currency: 'USD', owner: 'me', category })
-  db.budgets.push(limit('b-food', '餐饮', 42000, 'food'), limit('b-shop', '购物', 12000, 'shop'), limit('b-go', '交通', 9000, 'travel'))
-  demoInvestments(db, today, 'broker')
+
+  // Invented securities with invented prices. Every one of them only seems to go up.
+  let n = 0
+  const id = () => 'inv-demo-' + ++n
+  const trade = (date, kind, symbol, type, x) => date <= today && recordTrade(db, { id: id(), symbol, type, account: 'broker', date, kind, ...x }, id)
+  const closes = Array.from({ length: 13 }, (_, i) => { const d = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 13 + i, 0)); return d.toISOString().slice(0, 10) })
+  const last = Date.parse(closes[12]), span = Math.round((Date.parse(today) - last) / 864e5)
+  for (const [symbol, type, qty, prices] of [
+    ['火锅ETF', 'ETF', 200000, [50, 54, 61, 60, 72, 85, 93, 108, 121, 134, 158, 171, 189, 210]],
+    ['大桥科技', '股票', 100000, [80, 86, 84, 97, 112, 121, 119, 140, 158, 176, 189, 204, 221, 238]],
+    ['雪道地产', '基金', 60000, [100, 103, 109, 118, 116, 124, 131, 137, 146, 151, 160, 166, 173, 181]],
+    ['大盘', '指数', 0, [100, 101, 103, 100, 97, 102, 106, 104, 108, 109, 107, 110, 111, 113]],
+  ]) {
+    const quote = (date, price) => db.quotes.push({ id: 'q' + db.quotes.length, symbol, currency: 'USD', date, price: price.toFixed(2), benchmark: !qty })
+    if (qty) trade(closes[0], 'buy', symbol, type, { qty: String(qty), price: String(prices[0]), fee: '1.00' })
+    closes.forEach((date, i) => quote(date, prices[i]))
+    for (let k = 1; k < 5; k++) if (span > 6) quote(new Date(last + Math.floor(k * span / 5) * 864e5).toISOString().slice(0, 10), prices[12] + (prices[13] - prices[12]) * [0, .3, .22, .64, .8][k])
+    if (span) quote(today, prices[13])
+  }
+  closes.forEach((date, i) => { if (i && i % 3 === 0) trade(date, 'dividend', '火锅ETF', 'ETF', { amount: String(420000 + i * 45000) }) })
+
+  const plan = (key, name, day, amount) => ({ id: 'cash-plan-' + key, name, date: on(on(0, day) > today ? 0 : 1, day), repeat: 'month', amount, currency: 'USD', owner: 'me', skip: [] })
+  db.settings.push(plan('home', '山顶小屋物业费', 1, -860000), plan('pay', '助研工资', 25, 350000), plan('rent', '利息', 28, 12600000))
+  const limit = (key, name, amount, category) => ({ id: key, name, period: 'daily', cycle: 'month', start, amount, currency: 'USD', owner: 'me', category })
+  db.budgets.push(limit('b-food', '餐饮', 88800, 'food'), limit('b-play', '网球和滑雪', 3500000, 'sport'), limit('b-shop', '唱片和琴谱', 600000, 'shop'))
   demoWealth(db, today)
-  post(on(first, 1), '期初退休储蓄', 'demo-retire', 'opening', 6400, 'opening')
+  db.policies[0].name = '手指意外险（弹琴用）'
+  const thing = (key, name, kind, months, cost, value, uses, memo) => ({ ...structuredClone(db.assets[0]), id: key, name, kind, date: on(-months, 3), warranty: '', cost: cost * 100, uses, quotes: [{ id: key + '-value', date: today, amount: value * 100, memo }], maintenance: [] })
+  db.assets.push(thing('piano', '九尺三角钢琴', '练琴', 14, 188000, 188000, 402, '越弹越值钱'), thing('court', '后院草地球场', '网球', 11, 660000, 720000, 96, '草长得不错'), thing('cabin', '太浩湖雪屋', '滑雪', 9, 2400000, 3100000, 21, '出门就是雪道'))
+  post(start, '期初退休储蓄', 'demo-retire', 'opening', 8000000, 'opening')
+  // Whatever happened this month, the total lands on the same lucky number.
+  const { net } = report(db, { from: start, to: today, currency: 'USD', member: '' })
+  post(start, '期初压箱底', 'save', 'opening', FORTUNE - net, 'opening')
   return db
 }

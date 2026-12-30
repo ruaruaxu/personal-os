@@ -1459,7 +1459,7 @@ button{transition:background-color .12s,color .12s,border-color .12s}
 <g fill="#2b5081"><use href="#trees" x="606" y="132"/><use href="#trees" x="696" y="143"/><use href="#trees" x="760" y="139"/><use href="#trees" x="840" y="117"/><use href="#trees" x="913" y="102"/></g>
 <path d="M480 200Q640 187 719 178T877 158Q907 147 960 155V200Z" fill="#193b66"/>
 <g fill="#193b66"><use href="#trees" x="812" y="126"/><use href="#trees" transform="translate(896 72) scale(1.9)"/><use href="#pine" transform="translate(949 43) scale(2.5)"/><use href="#trees" x="650" y="145"/></g></svg></template>
-<script src="../shared/terms.js"></script>
+<script src="../shared/terms.js"></script><script src="../shared/joy.js"></script>
 <script src="demo.js"></script>
 <script>
 document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.osMenu[open]'))if(!m.querySelector('summary').contains(e.target))m.open=false})
@@ -1603,7 +1603,10 @@ async function saveWorkspace(data,action='edit',addition,projectId){
  revision=written.revision
  noteBackup('workspace',written.backup)
  if(action==='undo'){redoState=workspace;undoState=null}
- else{undoState=before;redoState=null}
+ else{
+  undoState=before;redoState=null
+  for(const [id,x] of Object.entries(data.items||{}))if(x?.done&&before.items?.[id]?.done===false)window.joy?.done(x)
+ }
  workspace=data
  more=data.rows
  localTags=data.tags
@@ -5547,7 +5550,7 @@ case 'goal':goalEditor(btn.dataset.v);break
 case 'googleUndated':googleTaskList();break
 case 'googleSettings':openGoogle();break
 case 'cluster':pickDay(btn.dataset.day,btn.dataset.v);break
-case 'toggleDone':{const x=drawn[v];if(x.google){quickGoogle(x,'done',!x.done);break}changeItem({...x,done:!x.done});break}
+case 'toggleDone':{const x=drawn[v];if(x.google){quickGoogle(x,'done',!x.done).then(()=>{if(!x.done&&googleRows().find(y=>y.key===x.key)?.done)window.joy?.done(x)});break}changeItem({...x,done:!x.done});break}
 case 'counts':showCounts();break
 case 'pinCount':{
  const pins=activePins(),key=countList[v].key

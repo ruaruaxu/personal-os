@@ -16,7 +16,10 @@ header{position:relative;overflow:hidden;background:#fff}
 header .wrap{padding:44px 0 300px;position:relative;z-index:1}
 h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:52px 0 20px;max-width:13em;text-wrap:balance}
 header p{max-width:34em;margin:0;font-size:20px}
-.sky{position:absolute;inset:auto 0 0;height:330px;background:url(assets/skyline.svg) center bottom/cover;-webkit-mask:linear-gradient(transparent,#000 46%);mask:linear-gradient(transparent,#000 46%)}
+.sky{position:absolute;inset:auto 0 0;height:330px;-webkit-mask:linear-gradient(transparent,#000 46%);mask:linear-gradient(transparent,#000 46%)}
+.sky svg{display:block;width:100%;height:100%}
+.night header{background:#0c2047;color:#fff}.night .sky{-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}.night header .mark{stroke:#fff}.night header .mark [stroke="#245edb"]{stroke:#7aa7ff}.night #hello{color:#ffd98a}
+#hello{margin-top:22px;font-size:17px;font-weight:600;color:var(--blue)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .go a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
 .go a+a{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px #b9cdf3}
@@ -32,8 +35,24 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:
 .phones{display:grid;grid-template-columns:repeat(2,minmax(0,300px)) minmax(0,1fr);gap:28px;align-items:center}
 .phones .shot{border-radius:28px}
 .phones h2{margin-bottom:14px}.phones p{margin:0 0 14px}
+.play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.play>h2{grid-column:1/-1}
+.play h3{font-size:22px;margin:18px 0 4px}.play p{margin:0}
+.toy{position:relative;height:210px;border-radius:16px;overflow:hidden;background:#eaf1fd}
+.keys{display:flex;padding:0 14px 14px;background:#14294a}
+.keys button{flex:1;border:0;border-right:1px solid #cdd9ea;border-radius:0 0 7px 7px;background:#fff;cursor:pointer;position:relative;padding:0}
+.keys button.sharp{flex:0 0 0;z-index:1;background:none}
+.keys button.sharp::before{content:"";position:absolute;left:-11px;top:0;width:22px;height:118px;border-radius:0 0 5px 5px;background:#0f1c33}
+.keys button:active,.keys button.on{background:#cfe0ff}.keys button.sharp:active::before,.keys button.sharp.on::before{background:#245edb}
+#court{background:#2f7d55;cursor:crosshair;touch-action:manipulation;border:0;width:100%;display:block;font:inherit}
+#court::before{content:"";position:absolute;inset:22px;border:2px solid #ffffffb8}#court::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #fff9}
+#ball{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1ff8a,#cfe33c);box-shadow:0 5px 9px #0f3a2566}
+#rally{position:absolute;right:34px;top:28px;font-size:34px;font-weight:700;color:#fff}
+#slope{background:linear-gradient(#bfdcfb,#eef6ff);border:0;width:100%;padding:0;cursor:pointer;display:block}
+#slope svg{width:100%;height:100%;display:block}
 footer{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 56px}
 footer p{margin:0 0 8px;max-width:46em}
+@media(max-width:860px){.play{grid-template-columns:1fr}}
 @media(max-width:760px){header .wrap{padding:28px 0 210px}h1{margin-top:36px}.sky{height:230px}section{padding-top:64px}.copy{grid-template-columns:1fr}.phones{grid-template-columns:1fr 1fr;gap:16px}.phones>div{grid-column:1/-1;grid-row:1}.phones .shot{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.shot{transition:none}}
 </style>
@@ -43,8 +62,37 @@ footer p{margin:0 0 8px;max-width:46em}
 <svg class="mark" xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 123 28" aria-hidden="true" fill="none" stroke="#172e52" stroke-width="3.55" stroke-linecap="round" stroke-linejoin="round"><path stroke="#245edb" d="M2.5 5.3 8.3 22 14 9.8 19.6 22 25.4 5.3"/><path stroke="#39aedc" d="M19.6 22 25.4 5.3"/><path d="M28.2 16.1h10.3c.1-3.8-2.1-6.1-5.4-6.1-3.2 0-5.6 2.6-5.6 6.1 0 3.9 2.5 6.3 6.1 6.3 1.8 0 3.2-.5 4.4-1.5M43.5 10.4V22m0-6.5c0-3.4 2-5.5 5-5.5 2.7 0 4.6 1.9 4.6 5v7M58.8 10.4V22m0-5.4c0-4.2 2-6.3 5.6-6.3M68.7 10.4v6.9c0 3.2 1.7 5.1 4.6 5.1 3 0 5-2.1 5-5.5m0-6.5V22M84.1 10.4V22"/><circle cx="84.1" cy="5" r="2.05" fill="#245edb" stroke="none"/><g stroke="#245edb"><ellipse cx="99" cy="13.7" rx="8.1" ry="8.8"/><path d="M120.2 7.1c-3.8-3.4-10-2.3-10 2 0 5.8 10.7 3.1 10.7 9 0 4.8-7.6 5.8-11.2 1.9"/></g></svg>
 <h1>The software I made to run my own life.</h1>
 <p>Time holds every project, deadline and trip. Money holds every account in two currencies. I use both every day, and I drew them the way I like to see things.</p>
+<p id="hello" aria-live="polite"></p>
 <div class="go"><a href="time/">Open Time</a><a href="money/">Open Money</a></div>
-</div><div class="sky" aria-hidden="true"></div></header>
+
+</div><div class="sky"><svg class="scene" aria-hidden="true" viewBox="0 0 960 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bcdcff"/><stop offset=".58" stop-color="#ffe7c3"/><stop offset="1" stop-color="#ffdbab"/></linearGradient>
+<linearGradient id="bay" x2="0" y2="1"><stop stop-color="#b9d9ec"/><stop offset="1" stop-color="#74a7d9"/></linearGradient>
+<linearGradient id="hill" x2="0" y2="1"><stop stop-color="#4677ab"/><stop offset="1" stop-color="#234778"/></linearGradient>
+<g id="pine"><path d="M0 0 -4 13 -2 12 -7 23 -4 22 -10 35 -6 34 -12 47 -1 45 -1 53 1 53 1 45 12 47 6 34 10 35 4 22 7 23 2 12 4 13Z"/></g>
+<g id="trees"><use href="#pine" transform="translate(0 14) scale(.8)"/><use href="#pine" x="12"/><use href="#pine" transform="translate(24 23) scale(.6)"/><use href="#pine" transform="translate(36 10) scale(.9)"/><use href="#pine" x="53" y="17"/></g>
+<g id="bridge"><path d="M0 0V44M5 0V44M0 5H5M0 10H5M0 13H5M0 22H5M0 28H5M0 36H5" stroke-width="1.7"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H960V200H0Z"/>
+<circle cx="601" cy="65" r="37" fill="#fff8d9"/>
+<g fill="#fff" opacity=".6"><path d="M312 53q35-3 53-14t35-1q24-1 37 9l58 6ZM783 41q14-5 31-4 29-23 60 0l59 5ZM509 75q31-1 45-6 14-4 24 1l60 5Z"/><path d="M654 57q21-10 40-6l45 6Z"/></g>
+<path d="M632 33q5-1 9 4 3-6 9-6m13 12q3-1 6 3 3-4 7-4m-145 1q6 0 9 4 3-5 9-6" fill="none" stroke="#496791" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M0 105 265 67 314 86 369 74 400 81 450 72 489 87 512 83 554 98 580 97 620 105 711 92 811 93 924 54 960 63V144H0Z" fill="#a2b7d7"/>
+<path d="M0 92 300 74 350 93 393 87 425 97 463 91 489 101 510 98 542 109 632 111 666 101 699 105 722 94 758 96 818 83 861 74 885 80 927 66 960 75V138H0Z" fill="#86a6cf"/>
+<path d="M0 116H960V200H0Z" fill="url(#bay)"/>
+<g stroke="#fff6dc" opacity=".8" stroke-linecap="round"><path d="M585 120h33m-44 4h26m-5 5h30m-48 6h14m-52 5h19m-127-11h39m31 5h22m140-11h23m-37 11h24" stroke-width="2"/></g>
+<g stroke="#b87161" fill="none"><use href="#bridge" x="489" y="79"/><use href="#bridge" x="566" y="79"/><path d="M425 112 Q466 105 491 80 Q530 129 569 80 Q600 111 643 112 M419 112H645" stroke-width="1.3"/><path d="M501 91v21m7-14v14m7-10v10m8-8v8m7-7v7m8-8v8m7-10v10m7-14v14m7-21v21m-80-19v19m-8-12v12m-9-8v8m117-22v22m8-15v15m8-11v11" opacity=".75" stroke-width=".7"/></g>
+<path d="M0 121 288 89 350 99 413 110 450 127 536 145 566 146 600 141 674 119 712 120 802 98 855 99 897 89 960 76V200H0Z" fill="#7195c1"/>
+<path d="M0 119Q187 90 392 124T572 158Q643 154 719 133T960 84V200H0Z" fill="#547eb1"/>
+<g fill="#3a6394"><use href="#trees" x="863" y="88"/><use href="#trees" x="923" y="78"/><use href="#trees" x="669" y="122"/><use href="#trees" x="798" y="111"/></g>
+<path fill="#e7c49c" d="M648 162v-26h78v22h89v-31h85v53H648Z"/><path fill="#b76455" d="M638 137 659 125h65l12 12ZM804 129l22-12h68l16 12Z"/>
+<path d="M663 142h52m109-7h66" stroke="#5b7091" stroke-width="7" stroke-dasharray="4 6"/>
+<g transform="translate(742 12)"><path d="M18 0 30 37H5Z" fill="#898b94"/><path d="M18 0V37H5Z" fill="#fbdfaa"/><path d="M3 38h29v28H3Z" fill="#feeaca"/><path d="M24 38h8v28h-8Z" fill="#b0a19a"/><path d="M2 36h31v4H2Zm0 26h31v4H2Z" fill="#dac3a4"/><path d="M7 59V46q2-6 4 0v13m3 0V46q2-6 4 0v13m3 0V46q2-6 4 0v13m2 0V46q1-6 3 0v13" fill="#4c5a75"/><path d="M5 66h25l2 96H3Z" fill="#ffebc3"/><path d="M24 66h6l2 96h-7Z" fill="#ac9e97"/><path d="M9 92v56m5-56v56m5-56v56" stroke="#dfc8a8" stroke-width="2"/><circle cx="14.5" cy="77" r="7" fill="#fff6e9" stroke="#7a797f" stroke-width="1.6"/><path d="M14.5 72v5l4 1" fill="none" stroke="#596179" stroke-width="1.4"/></g>
+<path fill="url(#hill)" d="M0 145Q201 122 367 152T591 178Q662 152 722 157T840 141Q897 142 960 114V200H0Z"/>
+<g fill="#2b5081"><use href="#trees" x="606" y="132"/><use href="#trees" x="696" y="143"/><use href="#trees" x="760" y="139"/><use href="#trees" x="840" y="117"/><use href="#trees" x="913" y="102"/></g>
+<path d="M480 200Q640 187 719 178T877 158Q907 147 960 155V200Z" fill="#193b66"/>
+<g fill="#193b66"><use href="#trees" x="812" y="126"/><use href="#trees" transform="translate(896 72) scale(1.9)"/><use href="#pine" transform="translate(949 43) scale(2.5)"/><use href="#trees" x="650" y="145"/></g></svg></div></header>
 <main class="wrap">
 <section><div class="copy"><h2>Time puts a whole semester on one page</h2><p>Days run down, projects run across. A deadline catches fire as it gets close, the weather sits beside the date, and a trip colors the days it covers.</p></div>
 <a class="shot" href="time/"><img src="assets/time.webp" width="1440" height="900" alt="Time, a vertical timeline with one column per project and a flame above an approaching deadline"></a></section>
@@ -52,7 +100,14 @@ footer p{margin:0 0 8px;max-width:46em}
 <a class="shot" href="money/"><img src="assets/money.webp" width="1440" height="900" alt="Money, showing net worth, a cash forecast and monthly income against spending"></a></section>
 <section class="phones"><a class="shot" href="time/"><img src="assets/time-phone.webp" width="390" height="844" alt="Time on a phone, listing today’s events and tasks"></a><a class="shot" href="money/"><img src="assets/money-phone.webp" width="390" height="844" alt="Money on a phone, showing available cash and net worth"></a>
 <div><h2>Both fit in a pocket</h2><p>On a phone, Time opens on today and Money opens on the cash I can spend.</p><p lang="zh-CN">界面是中文的，因为这是做给我自己用的。</p></div></section>
+<section class="play"><h2>What I do when I close the laptop</h2>
+<div><div class="toy keys" id="keys" role="group" aria-label="Piano keyboard"></div><h3>Piano</h3><p>I started at twenty-two. Click the keys, or play A to K on your keyboard.</p></div>
+<div><button class="toy" id="court" type="button" aria-label="Hit the tennis ball"><span id="ball"></span><span id="rally" aria-live="polite">0</span></button><h3>Tennis</h3><p>Hit the ball before it lands and keep the rally going.</p></div>
+<div><button class="toy" id="slope" type="button" aria-label="Ski down the slope"><svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 96 60 40 104 78 170 14 236 82 286 48 360 100V210H0Z" fill="#a9c4e6"/><path d="M170 14 146 38 160 34 172 46 186 32 196 40ZM60 40 44 55 58 52 70 60 76 54ZM286 48 272 58 284 58 296 66 302 60Z" fill="#fff"/><path d="M0 74Q70 70 128 112T262 158 360 196V210H0Z" fill="#fff"/><path id="track" d="M14 74Q74 72 128 112T262 158 352 194" fill="none" stroke="#9fbce0" stroke-width="3" stroke-dasharray="1 1" pathLength="1" stroke-dashoffset="1"/><g fill="#2c6b57"><path d="m300 122 13 26h-8l11 22h-32l11-22h-8Z"/><path d="m332 134 11 22h-7l9 19h-26l9-19h-7Z"/></g><g id="skier" transform="translate(14 74)"><path d="M-14 3 13 0" stroke="#14294a" stroke-width="3" stroke-linecap="round"/><path d="M-3 0-7-8 0-15" stroke="#245edb" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1-14-9-9" stroke="#e0483f" stroke-width="4" stroke-linecap="round"/><circle cx="3" cy="-20" r="5" fill="#f2c9a2"/><path d="M-2-21a5.3 5.3 0 0 1 10 0Z" fill="#e0483f"/></g></svg></button><h3>Skiing</h3><p>Click to drop in. Every run leaves a line.</p></div>
+</section>
 </main>
 <footer><div class="wrap"><p>Every account, plan and person in this copy is invented. Change anything you like. Your edits stay in your browser tab and disappear when you reload.</p><p>Designed by <a href="https://wenruixu.com">Wenrui Xu</a>.</p></div></footer>
+<script src="shared/joy.js"></script>
+<script src="shared/play.js"></script>
 </body>
 </html>
