@@ -13,7 +13,6 @@ Two apps I designed to run my own time and money. This is the public copy at [pe
 
 - The skyline changes with the hour and the holiday. Add `?festival=spring` or `?hour=21` to see another day.
 - Finish a task in Time, or click the net worth in Money five times.
-- The front page has a piano, a tennis rally and a ski run, because those are what I do when I close the laptop.
 
 ## Run it
 
@@ -38,7 +37,6 @@ Plain HTML, CSS and JavaScript, with no framework and no build step.
 | `money/demo.js` | An invented ledger that always adds up to the same lucky number |
 | `shared/i18n.js`, `shared/en.js` | The language switch and the English text |
 | `shared/joy.js` | Holidays, evenings and small celebrations |
-| `shared/play.js` | The piano, the tennis ball and the ski slope |
 | `shared/terms.js` | A fictional academic calendar built around today |
 
 My own copy adds sign-in, storage, backups and a bookkeeping interface for an AI assistant. Those parts stay private.
