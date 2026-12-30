@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Time",
+  "short_name": "Time",
+  "lang": "zh-CN",
+  "start_url": "./#timeline",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f6f8fb",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

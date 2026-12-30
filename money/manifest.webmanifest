@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Money",
+  "short_name": "Money",
+  "lang": "zh-CN",
+  "start_url": "./#accounts",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f6f8fb",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
