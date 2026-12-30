@@ -2,6 +2,9 @@ import {nativeBalance, cents, isCash, categoryPath} from './ledger.js'
 
 export const title='储值卡与权益'
 const motifs=[
+  ['网球',/网球|tennis/i,'#2c5a1e','#eaf7d8','<ellipse cx="36" cy="30" rx="21" ry="25" transform="rotate(-32 36 30)" fill="#fff"/><path d="M22 18l31 21M18 28l27 19M30 11l25 17M26 47 46 12M36 52 55 21M20 38 34 9" stroke-width="1.5" opacity=".55"/><path d="M50 51l19 22" stroke-width="7"/><circle cx="68" cy="22" r="10" fill="#d5ea4a"/><path d="M60 17q8 4 5 14M76 27q-8-4-5-14" fill="none"/>'],
+  ['滑雪',/滑雪|雪票|雪场|ski|snowboard/i,'#1d4f86','#e1f1ff','<path d="M4 66 32 20l14 20 12-14 26 40Z" fill="#9fcbf2"/><path d="M32 20 22 37l7-3 5 6 8-7ZM58 26l-7 9 6-1 5 5 4-3Z" fill="#fff"/><path d="M12 74q34 3 64-14M18 78q34 2 62-13" fill="none" stroke-width="3.5"/><circle cx="70" cy="13" r="6" fill="#ffd76a"/>'],
+  ['钢琴',/钢琴|琴房|piano/i,'#2b2f52','#eceefb','<path d="M10 40Q12 12 42 12q20 0 21 15 1 9 14 10v13H10Z" fill="#5a63a8"/><rect x="10" y="46" width="68" height="16" rx="2" fill="#fff"/><path d="M20 46v16m9-16v16m10-16v16m10-16v16m9-16v16m10-16v16" stroke-width="1.5"/><path d="M18 46v9m13-9v9m10-9v9m19-9v9" stroke-width="4"/><path d="M16 62v12m56-12v12"/>'],
   ['川菜',/古月飘香|川菜|火锅|麻辣|sichuan/i,'#743112','#ffebda',
     '<path d="M35 24c-9-9 5-9 0-17m13 14c-6-7 6-9 1-16" fill="none" stroke="#e19058"/><path d="M18 41Q41 10 70 41" fill="#ffbe56"/><path d="M21 35q2-15 11-7t12 2q11-12 16 4" fill="#8bbc61"/><path d="M49 36Q65 32 68 18Q81 41 49 36M18 27q13 3 11 12Q18 36 18 27" fill="#ef5536"/><path d="M68 18q-1-7 6-7" stroke="#529546" fill="none"/><path d="M31 66v5h25v-5" fill="#ed7243"/><ellipse cx="44" cy="42" rx="34" ry="7" fill="#f77837"/><path d="M10 42q34 11 68 0C72 77 16 77 10 42" fill="#fffaf1"/><path d="M14 50q30 11 60 0" stroke="#eb6735" fill="none"/><path d="M37 56v2m14-2v2m-10 1q3 4 6 0" fill="none"/>'],
   ['镜片',/acuvue|隐形眼镜|contact lens/i,'#124679','#e2f3ff',

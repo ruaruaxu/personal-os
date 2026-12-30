@@ -88,8 +88,10 @@
     event('gc:seminar', '和朋友双打', at(0)), event('gt:book', '还图书馆的书', at(1), at(1), { deadline: null }),
     event('gc:friend', '老同学来湾区', at(4), at(6)), event('gt:tax', '交报销单', at(8), at(8), { deadline: at(8) }) ] }
 
+  google.items = globalThis.i18n?.data(google.items) || google.items
+
   // In-memory stand-in for the private site's server.
-  const store = { workspace: { n: 1, data: workspace, old: [] }, views: { n: 1, data: { zoom: 'fit', 'column.@notes': 176, ['goal.' + current.header]: true }, old: [] } }
+  const store = { workspace: { n: 1, data: globalThis.i18n?.data(workspace) || workspace, old: [] }, views: { n: 1, data: { zoom: 'fit', 'column.@notes': 176, ['goal.' + current.header]: true }, old: [] } }
   const revision = s => 'r' + s.n
   const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } })
   const keep = s => { const r = revision(s); if (!s.old.some(x => x.revision === r)) s.old.unshift({ revision: r, at: new Date().toISOString(), data: structuredClone(s.data) }); const { data, ...info } = s.old[0]; return info }

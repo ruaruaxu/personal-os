@@ -97,8 +97,29 @@ export function demo(today) {
   const thing = (key, name, kind, months, cost, value, uses, memo) => ({ ...structuredClone(db.assets[0]), id: key, name, kind, date: on(-months, 3), warranty: '', cost: cost * 100, uses, quotes: [{ id: key + '-value', date: today, amount: value * 100, memo }], maintenance: [] })
   db.assets.push(thing('piano', '九尺三角钢琴', '练琴', 14, 188000, 188000, 402, '越弹越值钱'), thing('court', '后院草地球场', '网球', 11, 660000, 720000, 96, '草长得不错'), thing('cabin', '太浩湖雪屋', '滑雪', 9, 2400000, 3100000, 21, '出门就是雪道'))
   post(start, '期初退休储蓄', 'demo-retire', 'opening', 8000000, 'opening')
+  // Stored value sits in the ledger. Visit cards only count visits and never touch the balance.
+  const near = days => new Date(Date.parse(today) + days * 864e5).toISOString().slice(0, 10)
+  const pass = (kind, art, source, x) => ({ kind, count: kind === '次卡', art, scope: '指定商户', source, face: '', term: '长期有效', until: '', start, ...x })
+  const stored = (key, name, currency, value, spends, p) => {
+    db.accounts.push({ id: key, name, owner: 'me', type: 'asset', currency, kind: '储值卡', pass: p })
+    post(start, name + ' · 起始余额', key, currency === 'CNY' ? 'openingCny' : 'opening', value, 'opening')
+    for (const [days, memo, to, v] of spends) post(near(-days), memo, to, key, v)
+  }
+  stored('hotpot', '老灶火锅 · 储值卡', 'CNY', 8888, [[61, '毛肚两份', 'foodCny', 688], [24, '鸳鸯锅，朋友不吃辣', 'foodCny', 520], [6, '一个人也要吃火锅', 'foodCny', 236]], pass('商户储值', '川菜', '自行购买', { face: '8888' }))
+  stored('vinyl', '唱片店礼品卡', 'USD', 300, [[40, '英伦摇滚二手黑胶', 'shop', 64], [9, '盯鞋乐队首版', 'shop', 88]], pass('礼品卡', '礼物', '他人赠送', { face: '300', until: near(75) }))
+  stored('clipper', 'Clipper 地铁卡', 'USD', 120, [[12, '去旧金山听现场', 'travel', 9.6], [3, '去打球', 'travel', 5.2]], pass('交通卡', '巴士', '自行购买', { scope: '通用' }))
+  const visits = (key, name, art, total, used, p) => db.settings.push({ id: key, name, owner: 'me', pass: pass('次卡', art, '自行购买', { face: String(total), events: [{ date: start, memo: '起始次数', delta: total }, ...used.map(([days, memo]) => ({ date: near(-days), memo, delta: -1 }))], ...p }) })
+  visits('tennis', '网球场次卡', '网球', 20, [[33, '发球练习'], [26, '双打，输了'], [19, '双打，赢回来了'], [11, '反手特训'], [4, '和墙打了一下午']], { until: near(140) })
+  visits('ski', '太浩湖雪票', '滑雪', 10, [[17, '蓝道热身'], [16, '第一次上黑道，坐着下来的']], { until: near(110) })
+  visits('lesson', '琴房课时卡', '钢琴', 24, [[35, '哈农'], [28, '《a 小调圆舞曲》左手'], [21, '《a 小调圆舞曲》右手'], [14, '合手，乱了'], [7, '合手，不乱了']], { until: near(200) })
   // Whatever happened this month, the total lands on the same lucky number.
   const { net } = report(db, { from: start, to: today, currency: 'USD', member: '' })
   post(start, '期初压箱底', 'save', 'opening', FORTUNE - net, 'opening')
+  const say = globalThis.i18n?.t
+  if (say) {
+    for (const t of db.tx) t.memo = say(t.memo)
+    for (const x of db.settings) { if (x.id.startsWith('cash-plan-')) x.name = say(x.name); for (const e of x.pass?.events || []) e.memo = say(e.memo) }
+    for (const x of db.assets) for (const q of [...x.quotes, ...x.maintenance]) q.memo = say(q.memo)
+  }
   return db
 }
