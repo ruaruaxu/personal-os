@@ -1,0 +1,1 @@
+{ "name": "personal-os", "private": true, "type": "module", "scripts": { "start": "node agent/server.mjs" }, "engines": { "node": ">=22" } }

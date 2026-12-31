@@ -40,6 +40,7 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:
 .phones h2{margin-bottom:14px}.phones p{margin:0 0 14px}
 footer{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 56px}
 footer p{margin:0 0 8px;max-width:46em}
+.assist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.assist li{padding:22px 24px;border-radius:18px;background:#eef4fe;color:#15305c;font-size:19px;line-height:1.5;font-weight:500}@media(max-width:860px){.assist ul{grid-template-columns:1fr;gap:12px}.assist li{padding:16px 18px;font-size:17px}}
 @media(max-width:760px){header .wrap{padding:28px 0 210px}h1{margin-top:36px}.sky{height:230px}section{padding-top:64px}.copy{grid-template-columns:1fr}.phones{grid-template-columns:1fr 1fr;gap:16px}.phones>div{grid-column:1/-1;grid-row:1}.phones .shot{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.shot{transition:none}}
 </style>
@@ -87,6 +88,8 @@ footer p{margin:0 0 8px;max-width:46em}
 <a class="shot" href="money/"><img src="assets/money-en.webp" data-zh-src="assets/money.webp" width="1440" height="1724" alt="Money, showing net worth, a forecast, a Sankey diagram of where the money is, and every account"></a></section>
 <section class="phones"><a class="shot" href="time/"><img src="assets/time-phone-en.webp" data-zh-src="assets/time-phone.webp" width="390" height="844" alt="Time on a phone, listing today’s events and tasks"></a><a class="shot" href="money/"><img src="assets/money-phone-en.webp" data-zh-src="assets/money-phone.webp" width="390" height="844" alt="Money on a phone, showing available cash and net worth"></a>
 <div><h2 data-zh="都能装进口袋">Both fit in a pocket</h2><p data-zh="在手机上，Time 先看今天，Money 先看能花的钱。">On a phone, Time opens on today and Money opens on the cash you can spend.</p></div></section>
+<section class="assist"><div class="copy"><h2 data-zh="也可以交给助手打理">Or let an assistant run it</h2><p data-zh="在自己的电脑上启动，再接上 Codex 或 Claude 这类助手，用平时说话的方式就行。每次修改都会先给你看，你确认以后才保存。">Start it on your own computer, connect an assistant such as Codex or Claude, and ask in your own words. It shows you every change and saves only after you agree.</p></div>
+<ul><li data-zh="“午饭 12.5，刷信用卡。”">“Lunch, 12.50, on the credit card.”</li><li data-zh="“投稿推迟到周五。”">“Move the paper deadline to Friday.”</li><li data-zh="“这个月钱都花到哪里去了？”">“Where did my money go this month?”</li></ul></section>
 </main>
 <footer><div class="wrap"><p data-zh="想要一份自己的？<a href='https://github.com/ruaruaxu/personal-os#make-it-yours'>从一个配置文件开始</a>。">Want your own? <a href="https://github.com/ruaruaxu/personal-os#make-it-yours">Start with one file</a>.</p><p data-zh="这里的账户、计划和人都是编的，也没有连接 Google，随便改。改动只留在你的浏览器标签页里，刷新就复原。">Every account, plan and person in this copy is invented, and it is not connected to Google. Change anything you like. Your edits stay in your browser tab and disappear when you reload.</p><p data-zh="设计：<a href='https://wenruixu.com'>徐文睿</a>">Designed by <a href="https://wenruixu.com">Wenrui Xu</a>.</p></div></footer>
 <script src="shared/joy.js"></script>

@@ -1441,7 +1441,8 @@ body{--dock:calc(58px + env(safe-area-inset-bottom))}
 #topBar .wrap.row #nav button[aria-current]{color:#1f5cdc;font-weight:650;background:none}
 #topBar .wrap.row #nav button[aria-current] svg{background:none;fill:#1f5cdc24;stroke-width:1.9}
 #topBar .wrap.row #nav button:active svg{transform:scale(.9)}
-/* Today, then the timeline leading its own group of projects and tags, then the notes. */
+/* Today, then the timeline leading its own group of projects and tags, then the notes.
+   The timeline is larger and bolder. It turns solid while open and tinted while one of its two pages is. */
 #topBar .wrap.row #nav{gap:0;padding-inline:max(4px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
 #topBar .wrap.row #nav>button{flex:1 1 0}
 #topBar .wrap.row #nav button svg{padding:0!important}
@@ -1449,10 +1450,10 @@ body{--dock:calc(58px + env(safe-area-inset-bottom))}
 #topBar .wrap.row #nav .axisNav button{flex:1 1 0;height:42px;border-radius:14px}
 #topBar .wrap.row #nav .axisNav button:not(.timelineHome){font-size:10.5px;gap:2px}
 #topBar .wrap.row #nav .axisNav button:not(.timelineHome) svg{width:20px;height:20px}
-#topBar .wrap.row #nav .axisNav .timelineHome{flex:1.35 1 0;gap:1px;margin-right:3px;color:#fff;font-weight:650;background:linear-gradient(160deg,#3775ee,#1c55cf);box-shadow:0 5px 12px -6px #1c55cf99}
-#topBar .wrap.row #nav .axisNav .timelineHome svg{width:23px;height:23px;fill:none}
-#topBar .wrap.row #nav .axisNav:has(button:not(.timelineHome)[aria-current]) .timelineHome{color:#1f5cdc;background:#d6e3fb;box-shadow:none}
-#topBar .wrap.row #nav .axisNav .timelineHome[aria-current]{color:#fff}
+#topBar .wrap.row #nav .axisNav .timelineHome{flex:1.35 1 0;gap:1px;margin-right:3px;color:#34496b;font-weight:700;background:none;box-shadow:none}
+#topBar .wrap.row #nav .axisNav:has(.secondaryTabs [aria-current]) .timelineHome{color:#1f5cdc;background:#d6e3fb}
+#topBar .wrap.row #nav .axisNav .timelineHome svg{width:25px;height:25px;fill:none;stroke-width:2}
+#topBar .wrap.row #nav .axisNav .timelineHome[aria-current]{color:#fff;font-weight:650;background:linear-gradient(160deg,#3775ee,#1c55cf);box-shadow:0 5px 12px -6px #1c55cf99}
 #topBar .wrap.row #nav .axisNav button::after{color:inherit!important}
 #topBar .wrap.row #nav .axisNav .secondaryTabs button{background:none;box-shadow:none}
 #topBar .wrap.row #nav .axisNav .secondaryTabs button[aria-current]{color:#1f5cdc}

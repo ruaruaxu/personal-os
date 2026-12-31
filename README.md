@@ -1,6 +1,6 @@
 # Personal OS
 
-Two small web apps for running your own time and money. Fork them, change one file, and make them yours.
+Two small web apps for running your own time and money. Fork them, change one file, and make them yours. Then let an assistant such as Codex or Claude keep them up to date.
 
 [Try it](https://personalos.wenruixu.com) in English or Chinese, on a computer or a phone.
 
@@ -40,12 +40,38 @@ There is no framework, account or build step. To go further:
 | Greetings, holidays and charms | `hello`, `scenes` and `charms` in `shared/joy.js` |
 | Words in either language | `shared/en.js` |
 | Balances, currency conversion and reports | `money/ledger.js` |
+| What an assistant can do | `agent/` |
+
+## Let an assistant run it
+
+With [Node](https://nodejs.org) 22 or newer, start it on your own computer. Add `--empty` to begin without the sample plans and entries.
+
+```bash
+node agent/server.mjs
+```
+
+Then connect your assistant once.
+
+```bash
+codex mcp add personal-os --url http://127.0.0.1:8787/mcp
+claude mcp add --transport http personal-os http://127.0.0.1:8787/mcp
+```
+
+Now ask in your own words:
+
+- "Lunch, 12.50, on the credit card."
+- "Move the paper deadline to Friday."
+- "Where did my money go this month, and how does it compare with last month?"
+
+It can record entries, plan and finish items, search, and analyze spending, savings and net worth. Reading is free. Every change comes with a preview, and the tools refuse to save without your confirmation. Nothing can be deleted this way.
+
+The apps and the assistant share the same files in `my-data/`, which Git ignores. Only your computer can reach the server.
 
 ## Before you rely on it
 
-This copy is a working sample with invented data. With `keepEdits` on, your changes live in one browser and nowhere else, so clearing its data erases them. There is no sign-in, sync or backup, and nothing connects to Google or a bank.
+The public site is a sample with invented data. Its edits disappear on reload, or stay in one browser with `keepEdits` on.
 
-To use it every day, replace the in-memory server in `time/demo.js` and `money/server.js` with your own. Both answer a few `/api/` requests, so any small backend will do. Keep real plans and accounts out of a public repository.
+The local server saves to plain files, with no sign-in, sync or backup, so copy `my-data/` somewhere safe. Nothing connects to Google or a bank. Keep your real data out of a public repository.
 
 ## A few things to find
 

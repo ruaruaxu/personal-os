@@ -17,7 +17,8 @@ async function serve(url, init = {}) {
   }
   if (part !== 'state') return reply({}, 404)
   if (init.method !== 'POST') return reply({ version: 1, data, rev, logs })
-  const { diff } = JSON.parse(init.body)
+  const { rev: base, diff } = JSON.parse(init.body)
+  if (base !== undefined && base !== rev) return reply({ error: '其他窗口已保存新版本，请导出当前草稿再刷新。' }, 409)
   try {
     const next = merge(data, diff)
     check(next)
@@ -31,5 +32,7 @@ async function serve(url, init = {}) {
 const network = window.fetch.bind(window)
 window.fetch = (input, init) => {
   const url = new URL(input, location.href)
-  return url.origin === location.origin && url.pathname.includes('/api/') ? serve(url, init) : network(input, init)
+  if (url.origin !== location.origin || !url.pathname.includes('/api/')) return network(input, init)
+  // agent/server.mjs keeps the data in files instead.
+  return globalThis.personalOS?.server ? network('api/' + url.pathname.split('/api/')[1] + url.search, init) : serve(url, init)
 }

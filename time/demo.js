@@ -121,6 +121,8 @@
   const network = window.fetch.bind(window)
   window.fetch = (input, init) => {
     const url = new URL(input, location.href)
-    return url.origin === location.origin && url.pathname.includes('/api/') ? serve(url, init) : network(input, init)
+    if (url.origin !== location.origin || !url.pathname.includes('/api/')) return network(input, init)
+    // agent/server.mjs keeps the data in files instead.
+    return globalThis.personalOS?.server ? network('api/' + url.pathname.split('/api/')[1] + url.search, init) : serve(url, init)
   }
 })()

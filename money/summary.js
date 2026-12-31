@@ -2,8 +2,7 @@
 import { demo } from './demo.js'
 import { report, cents, currencyConverter } from './ledger.js'
 import { cardBill, cardReminders } from './cards.js'
-export function summary(date, currency) {
-  const db = demo(demoCalendar.local())
+export function summary(date, currency, db = demo(demoCalendar.local())) {
   const r = report(db, { from: date.slice(0, 7) + '-01', to: date, member: 'me', currency })
   const convert = currencyConverter(db)
   let due = 0, debt = 0, estimated = false
