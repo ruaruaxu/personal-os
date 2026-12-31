@@ -1,5 +1,7 @@
 # Personal OS
 
+*Time is money. Money is time.*
+
 Two small web apps for running your own time and money. Fork them, change one file, and make them yours. Then let an assistant such as Codex or Claude keep them up to date.
 
 [Try it](https://personalos.wenruixu.com) in English or Chinese, on a computer or a phone.
