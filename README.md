@@ -85,4 +85,4 @@ The local server saves to plain files, with no sign-in, sync or backup, so copy 
 
 Designed by [Wenrui Xu](https://wenruixu.com). Weather comes from [Open-Meteo](https://open-meteo.com). Bank names appear only as sample account labels.
 
-The code is available under the [MIT License](LICENSE). The WenruiOS name and wordmark are not included, so please give your copy its own name.
+The design and the code are available under [CC BY-NC 4.0](LICENSE): make your own copy for noncommercial use, and say where it comes from. The WenruiOS name and wordmark are not included, so please give your copy its own name.
