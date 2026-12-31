@@ -15,17 +15,19 @@ body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Helvetica Neue",La
 a{color:var(--blue)}
 .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
 header{position:relative;overflow:hidden;background:#fff}
-header .wrap{padding:44px 0 300px;position:relative;z-index:1}
+header .wrap{padding:44px 0 max(300px,calc(20.9vw - 24px));position:relative;z-index:1}
 h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:52px 0 20px;max-width:13em;text-wrap:balance}
 header p{max-width:34em;margin:0;font-size:20px}
-.sky{position:absolute;inset:auto 0 0;height:330px;-webkit-mask:linear-gradient(transparent,#000 46%);mask:linear-gradient(transparent,#000 46%)}
+.sky{position:absolute;inset:auto 0 0;height:max(330px,20.9vw);-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
 .sky svg{display:block;width:100%;height:100%}
 .night header{background:#0c2047;color:#fff}.night .sky{-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}.night header .mark{stroke:#fff}.night header .mark [stroke="#245edb"]{stroke:#7aa7ff}.night #hello{color:#ffd98a}
 #hello{margin-top:22px;font-size:17px;font-weight:600;color:var(--blue)}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
-.go a+a{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px #b9cdf3}
-.go a:hover{background:#1b4fc0}.go a+a:hover{background:#f1f6ff}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:30px}
+.go a{color:var(--blue);font-size:17px;font-weight:600;text-decoration:none}
+.go a:hover{text-decoration:underline;text-underline-offset:4px}
+.go a.code{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:0 26px 0 22px;border-radius:13px;background:var(--blue);color:#fff;font-size:18px}
+.go .code svg{width:23px;height:23px;flex:none}.go a.code:hover{background:#1b4fc0;text-decoration:none}
+.night .go a:not(.code){color:#a9c6ff}
 .zh h1{letter-spacing:0;max-width:11em}.zh h2{letter-spacing:0}
 a:focus-visible{outline:3px solid #8db1f5;outline-offset:3px}
 section{padding:88px 0 0}
@@ -51,7 +53,7 @@ footer p{margin:0 0 8px;max-width:46em}
 <h1 data-zh="一套可以改成<br>你自己的 Personal OS">A personal OS you can make your own.</h1>
 <p data-zh="Time 管时间，Money 管钱。都是普通的网页文件，复制一份，换上你的名字、颜色和内容就能用。">Time looks after your days and Money looks after your accounts. Both are plain web files. Copy them, then add your own name, colors and plans.</p>
 <p id="hello" aria-live="polite"></p>
-<div class="go"><a href="time/" data-zh="打开 Time">Open Time</a><a href="money/" data-zh="打开 Money">Open Money</a></div>
+<div class="go"><a class="code" href="https://github.com/ruaruaxu/personal-os"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span data-zh="在 GitHub 获取代码">Get the code on GitHub</span></a><a href="time/" data-zh="看看 Time 示例">See the Time demo</a><a href="money/" data-zh="看看 Money 示例">See the Money demo</a></div>
 
 </div><div class="sky"><svg class="scene" aria-hidden="true" viewBox="0 0 960 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
