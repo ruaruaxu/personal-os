@@ -1,3 +1,4 @@
+import { assetPicture } from './showcase.js'
 import {statementHistory,loanCycles} from './cards.js'
 import { accountLayout, availableForPlan, cashTree, currencyPrefix } from './accounts.js'
 import { projectedLedger, usdCnyRate, convert, currencyConverter, shareCents, cents, decimal, report, dailyWorth, nativeBalance, isCash, categoryPath, dueAmount } from './ledger.js'
@@ -1295,6 +1296,8 @@ function demoWealth(db, end) {
   })
 }
 export function assetBadge(x,u) {
+  const drawn = !x.photo && assetPicture(x)
+  if (drawn) return drawn
   if (u.desktop && x.photo && u.db.files.some(f=>f.id===x.photo && f.type?.startsWith('image/')))
     return '<span class="itemBadge"><img alt="" class="itemPhoto" src="'+u.esc(u.base)+'file/'+encodeURIComponent(x.photo)+'"></span>'
   const styles = [

@@ -1,7 +1,7 @@
 import {wallet,title as passTitle} from './wallet.js'
 import { reviseParts, installmentSchedule, reviewShopping, recognizeRemaining, cancelShoppingReminders } from './books.js'
 import { buildLoanPlan, applyLoanPlan, loanCycles, cardUsage, cardBill, cardPayments, statementHistory, afterClose, clockOf, localClock, posting, beforeCheck, checkedCents, cardPairs, postedBalance, isPending, cardReminders } from './cards.js'
-const bankLogos = {}
+import { bankLogos, banks } from './showcase.js'
 import { faces } from './card-art.js'
 import { reports } from './reports.js'
 import { isBroker, isCash, categoryPath, report, balanceReport, nativeBalance, cents, decimal, shareCents, convert, currencyConverter } from './ledger.js'
@@ -541,6 +541,7 @@ function currencyShares(u,r,history,view,colored) {
 }
 
 const institutions = [
+  ...banks,
   [/\bchase\b/i,'Chase','CH','#155fc0'],
   [/\b(?:boa|bofa|bank of america)\b/i,'Bank of America','BofA','#bf2444'],
   [/工商银行|工行|\bicbc\b/i,'工商银行','工','#be2430'],
@@ -560,7 +561,7 @@ const institutions = [
   [/花呗/,'花呗','花','#1677e6'],
 ]
 const institution = a => institutions.find(([pattern])=>pattern.test(a.name))
-const faceChoices=[['tide','潮汐'],['fog','晨雾'],['redwood','红杉'],['poppy','罂粟花']]
+const faceChoices=[['tide','潮汐'],['fog','晨雾'],['redwood','红杉'],['poppy','罂粟花'],['snow','雪夜'],['bamboo','竹影']]
 const debitChoices=faceChoices
 function cardFace(a,choice=a.type==='asset'?a.debitFace:a.cardInfo?.face) {
   const debit=a.type==='asset'

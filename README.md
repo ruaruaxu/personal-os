@@ -38,6 +38,7 @@ There is no framework, account or build step. To go further:
 | Projects, plans, notes and documents | `workspace` in `time/demo.js` |
 | Calendar events and to-dos | `google` in `time/demo.js` |
 | Accounts, spending and holdings | `money/demo.js`. `FORTUNE` is the net worth it adds up to. |
+| Banks, card faces and pictures of belongings | `money/showcase.js` and `money/card-art.js`. All of them are invented and drawn as SVG. |
 | Terms and school dates | `shared/terms.js` |
 | Greetings, holidays and charms | `hello`, `scenes` and `charms` in `shared/joy.js` |
 | Words in either language | `shared/en.js` |

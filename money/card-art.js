@@ -7,4 +7,6 @@ export const faces = {
   fog: face('#8fa6c4', '#3a4f6e', '<circle cx="246" cy="58" r="26" fill="#fff" opacity=".55"/>' + wave(118, '#fff', .25) + wave(146, '#fff', .28) + wave(172, '#fff', .32)),
   redwood: face('#24614c', '#0d2f26', pine(214, 66, 1.25) + pine(262, 88, 1) + pine(172, 98, .9)),
   poppy: face('#ef8a2b', '#b83a22', '<g fill="#ffe3a8" opacity=".75"><circle cx="238" cy="112" r="26"/><circle cx="266" cy="92" r="26"/><circle cx="286" cy="120" r="26"/><circle cx="262" cy="140" r="26"/></g><circle cx="263" cy="116" r="11" fill="#8e2d17"/>'),
+  snow: face('#2b3f7c', '#101a3d', '<circle cx="262" cy="48" r="17" fill="#fff2c4"/><g fill="#fff"><circle cx="206" cy="34" r="1.8"/><circle cx="172" cy="58" r="1.4"/><circle cx="296" cy="82" r="1.6"/></g><path d="M120 202 196 104l34 42 30-34 60 66v24Z" fill="#dce8f8" opacity=".92"/><path d="m196 104 22 28-14 12-12-10-16 14-4-14Zm64 8 24 26-14 8-12-8-10 4-10-10Z" fill="#fff"/>'),
+  bamboo: face('#d9584a', '#7d1d27', '<g fill="none" stroke="#ffd9cf" stroke-width="9" stroke-linecap="round" opacity=".5"><path d="M232 200v-54m0-10V84m0-10V22M270 200v-34m0-10v-52m0-10V46"/></g><path d="M236 92c10-26 30-34 54-32-4 26-26 38-54 32Zm-8 44c-24 4-42-8-48-30 26-2 44 8 48 30Zm46-24c8-16 22-22 40-20-4 18-20 26-40 20Z" fill="#ffd9cf" opacity=".6"/>'),
 }
