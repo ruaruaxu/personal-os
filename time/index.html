@@ -271,11 +271,11 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .chronHeader .todayLabel:hover,.chronHeader .todaySummary:hover{text-decoration:underline}.axisActions .link{font-size:13px;color:#395987}
 #termRails{--field:calc(var(--timeline-width) - var(--freeze))}
 :root{--age-ink:#31517d18}
-.dateWater{position:absolute;left:calc(var(--freeze) + var(--field)*var(--lane));transform:translateX(-50%);white-space:nowrap;line-height:1;font-weight:600;user-select:none;pointer-events:none;font-variant-numeric:tabular-nums;color:var(--age-ink);font-size:clamp(16px,calc(var(--field)*.10),144px)}
+.dateWater{position:absolute;left:calc(var(--freeze) + var(--field)*var(--lane));transform:translateX(-50%);white-space:nowrap;line-height:1;font-weight:600;-webkit-user-select:none;user-select:none;pointer-events:none;font-variant-numeric:tabular-nums;color:var(--age-ink);font-size:clamp(16px,calc(var(--field)*.10),144px)}
 .yearWater,.ageWater{--lane:.19;font-size:clamp(16px,calc(var(--field)*.115),188px)}
 .monthWater{--lane:.5;color:#31517d12}
 .dateWater small{color:inherit;font-size:.65em;margin-left:.08em}
-.chronOuter{user-select:none}
+.chronOuter{-webkit-user-select:none;user-select:none}
 .mark{display:flex;align-items:center;gap:3px;padding:0 2px;color:#304561;background:var(--priority-bg,#fff);border-left:2px solid #a6b6cc;box-shadow:inset 0 0 0 1px #293f5a17;cursor:grab;touch-action:pan-x pan-y}
 .mark.priority-high{color:var(--high-ink);border-color:#d83a50}.mark.priority-medium{color:var(--medium-ink);border-color:#df9228}
 .mark.done{background:repeating-linear-gradient(135deg,#527c831c 0 2px,transparent 2px 8px),#eef3f5;color:var(--muted);border-color:#a5bcc0;font-weight:400}
@@ -611,7 +611,7 @@ form .calendarRules label{margin:0}
 .mark .grip{z-index:2}
 .mark.googleDrag .grip{left:0}
 .mark.googleRead.googleDrag .itemText{cursor:grab}
-.dragMode .mark:not(.googleRead:not(.googleDrag)):not(:has([data-act="cluster"])){touch-action:none;user-select:none;-webkit-touch-callout:none}
+.dragMode .mark:not(.googleRead:not(.googleDrag)):not(:has([data-act="cluster"])){touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dragMode .mark .grip{height:min(9px,28%);background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat;opacity:.45}
 .mark.calendarEntry.tall .itemText span{line-height:var(--event-line);-webkit-line-clamp:var(--event-lines)}
 .mark.calendarEntry.tall.spansToday .itemText span{
@@ -1099,6 +1099,9 @@ form .calendarRules label{margin:0}
 .mark.deadlineRange .dueLine em{overflow:hidden;text-overflow:ellipsis;font-style:normal}
 .mark.deadlineRange .dueLine b{flex:none;font-size:11px;margin-left:auto}
 .mark.deadlineRange:has(>.countCap.fire.raised){overflow:visible}
+.mark.deadlineRange>.finish.onDue{--box:min(12px,calc(var(--due-height) - 3px));position:absolute;left:2px;bottom:calc((var(--due-height) - var(--box))/2);z-index:4;width:var(--box);height:var(--box);margin:0;line-height:1;color:white;background:transparent}
+.mark.deadlineRange>.finish.onDue:hover{outline-color:white}
+.mark.deadlineRange:has(>.onDue) .dueLine{padding-left:19px}
 .mark.deadlineRange>.countCap.fire.dueFlag{bottom:var(--due-height);height:26px;overflow:visible}
 .mark.googleRange{padding:0;cursor:pointer}
 .mark.googleRange .itemText{padding:0 3px}
@@ -2828,6 +2831,8 @@ function gestures(box,dayIndex,positionPreview,dayAtPointer){
    else changeItem(next)
   }
  })
+ // Selected text would start the browser's own drag and cancel this one.
+ box.addEventListener('dragstart',e=>e.preventDefault())
  box.addEventListener('pointercancel',clear)
  box.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)clear()})
 }
@@ -4028,9 +4033,10 @@ function slot(col,a,b,width){
   const ticking=many?entries.map(r=>r.x).filter(z=>timeLeft(z,today)).sort((a,b)=>Number(!!deadlineClass(b))-Number(!!deadlineClass(a))||countDate(a).localeCompare(countDate(b)))[0]:x
   const previous=ranges.filter(r=>r.hi===lo)
   const inline=lo===0||gaps.some(g=>g.start===lo)||(!(ticking&&deadlineClass(ticking))&&previous.length>0)
+  // The deadline strip carries the checkbox, so finishing sits on the day it is due.
+  const due=rangeDDL&&x.end<=b
   let cap=''
   if(rangeDDL){
-   const due=x.end<=b
    const height=dayEnd(hi-1)-dayY(hi-1)
    const room=dayY(hi-1)-dayY(lo)
    const label=due?timeLeft(x,today):''
@@ -4054,7 +4060,7 @@ function slot(col,a,b,width){
    const highlight=matchesTag(x)?' tagHit':highlighted.size&&col.id?' tagMuted':''
    const calendar=isCalendarEntry(x)
    const movable=canEditGoogle(x)
-   const finish=calendar?'':'<button class="finish" role="checkbox" data-act="toggleDone" data-v="'+x.pos+'" aria-checked="'+!!x.done+'" aria-label="'+safe((x.done?'取消完成 ':'完成 ')+x.title)+'" '+(movable?'':'disabled')+'>'+(x.done?'✓':'')+'</button>'
+   const finish=calendar?'':'<button class="finish'+(due?' onDue':'')+'" role="checkbox" data-act="toggleDone" data-v="'+x.pos+'" aria-checked="'+!!x.done+'" aria-label="'+safe((x.done?'取消完成 ':'完成 ')+x.title)+'" '+(movable?'':'disabled')+'>'+(x.done?'✓':'')+'</button>'
    const handles=movable?((x.start>=a?'<i class="grip start" data-edge="start"></i>':'')+
     (x.end<=b?'<i class="grip end" data-edge="end"></i>':'')):''
    const markClass='mark googleRead '+(movable?'googleDrag ':'')
@@ -4064,7 +4070,7 @@ function slot(col,a,b,width){
    }
    const stack=hi-lo>1&&col.id&&!x.special
    if(stack){
-    const available=dayEnd(hi-1)-dayY(lo)-17-(calendar?0:17)-(rangeDDL?dayEnd(hi-1)-dayY(hi-1)+(cap.includes('dueFlag')?26:0):inline&&cap?20:0)
+    const available=dayEnd(hi-1)-dayY(lo)-17-(calendar||due?0:17)-(rangeDDL?dayEnd(hi-1)-dayY(hi-1)+(cap.includes('dueFlag')?26:0):inline&&cap?20:0)
     style+=';--stack-lines:'+Math.max(1,Math.floor(available/17))
    }
    const body=content=>stack?'<div class="axisStack'+(titleMetrics(x.title).vertical?' hanTitle':'')+'">'+content+'</div>':content
@@ -4074,7 +4080,7 @@ function slot(col,a,b,width){
     const label=safe(x.title+scheduleTags(x).map(t=>'  #'+t).join(''))
     const tooltip='Google Tasks · 计划日 '+x.scheduled+' · 截止日 '+x.deadline+'\n'+desc
     return '<div class="'+markClass+cls+'" data-pos="'+x.pos+'" style="'+style+'">'+
-     handles+cap+body(finish+'<button class="itemText" data-day="'+x.start+'" data-act="block" data-v="'+x.pos+'" aria-label="'+safe(tooltip)+'">'+
+     handles+cap+(due?finish:'')+body((due?'':finish)+'<button class="itemText" data-day="'+x.start+'" data-act="block" data-v="'+x.pos+'" aria-label="'+safe(tooltip)+'">'+
      '<span class="rangeTitle">'+label+'</span></button>')+'</div>'
    }
    const cls=(calendar?'calendarEntry '+(x.done?'completedEvent ':'')+(hi-lo>1?'tall ':'')+(spansToday?'spansToday ':'')+'priority-'+x.priority:deadlineClass(x)||'taskEntry priority-'+x.priority+(x.done?' done':''))+(col.google?' inboxEntry':'')+highlight
@@ -4093,7 +4099,7 @@ function slot(col,a,b,width){
   const hit=highlighted.size&&(many?entries.some(e=>matchesTag(e.x)):matchesTag(x))
   const cls=col.id?(rangeDDL?'deadlineRange priority-'+x.priority:deadline&&deadlineClass(deadline)||'priority-'+x.priority+(x.done?' done':'')):trip?'annotation travelNote':'annotation'
   return '<div class="mark '+(spansToday?'spansToday ':'')+(hi-lo>1?'tall ':'')+cls+(col.google?' inboxEntry':'')+(hit?' tagHit':highlighted.size&&col.id?' tagMuted':'')+(cap&&!rangeDDL&&!inline?' withCap':'')+'" data-pos="'+x.pos+'" '+(col.id&&!many?'aria-label':'title')+'="'+safe(desc+(city?' · '+city:'')+(booking?' · '+booking:''))+'" style="'+style+'">'+
-   (col.id&&!many?'<button class="finish" data-act="toggleDone" data-v="'+x.pos+'" aria-pressed="'+x.done+'" aria-label="'+safe((x.done?'取消完成 ':'完成 ')+x.title)+'">'+(x.done?'✓':'')+'</button>':'')+
+   (col.id&&!many?'<button class="finish'+(due?' onDue':'')+'" data-act="toggleDone" data-v="'+x.pos+'" aria-pressed="'+x.done+'" aria-label="'+safe((x.done?'取消完成 ':'完成 ')+x.title)+'">'+(x.done?'✓':'')+'</button>':'')+
    (col.id&&!many?'<i class="cardWidth" title="左右拖动调整日程宽度，双击恢复均分"></i>':'')+
    cap+(badge||!many&&inTitle.length?'<div class="itemFlow"><button class="itemText" data-day="'+x.start+'" data-act="block" data-v="'+x.pos+'" aria-label="'+safe(title)+'"></button><div class="inlineTitle">'+tagRefs(title,true)+badge+'</div>'+locationLine+'</div>':
     '<button class="itemText" data-day="'+x.start+'" data-act="'+(many?'cluster':'block')+'" data-v="'+(many?entries.map(r=>r.x.pos).join(','):x.pos)+'"><span>'+safe(title)+'</span>'+locationLine+'</button>')+
@@ -5031,13 +5037,17 @@ function destinationFields(pid,date){
  '<label><input type="radio" name="kind" value="task" '+(task?'checked':'')+'>任务 <small>Task</small></label></div>'+
  (local?'<label class="doneOption storageChoice" hidden><input type="checkbox" name="localOnly" '+(past?'checked':'')+'>仅保存在本站</label>':'')
 }
+function monthChoices(value,none){
+ return (none?'<option value="">不重复</option>':'')+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===value?' selected':'')+'>'+
+  (i===0?'每月':i===5?'每半年（6 个月）':i===11?'每年':'每 '+(i+1)+' 个月')+'</option>').join('')
+}
 function localEntry(f){return !f.kind||f.kind.value==='task'&&!!f.localOnly?.checked}
 function setupDestination(form){
  const f=form.elements
  if(!f.kind)return
  bindLists(f)
  form.querySelector('#ruleEditor').insertAdjacentHTML('afterend',repeatPicker()+
- '<div class="repeatBox taskRepeat"><label>重复<select name="monthInterval"><option value="">不重复</option>'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i?'每 '+(i+1)+' 个月':'每月')+'</option>').join('')+'</select></label><small hidden>按截止日或计划日滚动生成未来 12 个月，跳过不存在的日期。</small></div>')
+ '<div class="repeatBox taskRepeat"><label>重复<select name="monthInterval">'+monthChoices(0,true)+'</select></label><small hidden>按截止日或计划日滚动生成未来 12 个月，短月没有这一天时用最后一天。</small></div>')
  f.monthInterval.onchange=()=>form.querySelector('.taskRepeat small').hidden=!f.monthInterval.value
  bindCalendar(form)
  const start=f.start,end=f.end,complete=form.querySelector('.completion')
@@ -5900,9 +5910,40 @@ function belongsToSeries(x,r){
 function itemSeries(x){
  return googleData.rolling?.find(r=>belongsToSeries(x,r))
 }
+// The rule a task needs to repeat from its own date.
+function repeatRule(row,interval){
+ const first=row.deadline||row.scheduled
+ return {action:'add',confirmed:true,kind:'monthly',title:row.title,notes:row.notes||'',first,list:row.key.split(':')[1],interval,scheduledOnly:!row.deadline,
+  lead:row.scheduled&&row.deadline?dayGap(row.scheduled,row.deadline):0,hasPlan:!!row.scheduled,key:row.key,etag:row.etag}
+}
+function onCadence(first,date,interval){
+ const [y,m,d]=first.split('-').map(Number),[year,month,day]=date.split('-').map(Number)
+ return ((year-y)*12+month-m)%interval===0&&day===Math.min(d,new Date(Date.UTC(year,month,0)).getUTCDate())
+}
+async function changeInterval(x,r,interval){
+ if(googleBusy||pendingEdits)return alert('正在同步，请稍后再试。')
+ const first=x.deadline||x.scheduled,dateOf=z=>z.deadline||z.scheduled||''
+ const extra=googleData.items.filter(z=>z.key!==x.key&&belongsToSeries(z,r)&&!z.done&&dateOf(z)>first&&!onCadence(first,dateOf(z),interval))
+ const rule=repeatRule(x,interval)
+ if(!confirm('「'+x.title+'」从 '+first+' 起改为'+repeatLabel(rule)+'？\n'+(extra.length?'会删除之后多出的 '+extra.length+' 期：'+extra.map(dateOf).sort().join('、')+'\n':'')+'更早的和已完成的保留，缺少的日期会自动补上。'))return
+ googleBusy=true
+ let removed=0
+ try{
+  acceptGoogle(await googleRequest('rolling',{...rule,notes:r.notes||'',replace:r.id,revision:JSON.stringify(r)}))
+  for(const z of extra){
+   await googleRequest('delete',{key:z.key,etag:z.etag,confirmed:true})
+   removed++
+  }
+  acceptGoogle(await googleRequest('sync'))
+  modal.close()
+  editNotice('已改为'+repeatLabel(rule),2500)
+ }catch{
+  alert('未能全部完成，已删除 '+removed+' / '+extra.length+' 期。请同步后在时间轴核对。')
+ }finally{googleBusy=false;await refreshGoogle('status')}
+}
 function repeatLabel(r){
  if(r.kind==='moon')return '每年农历 '+r.month+' 月 '+r.n+' 日'
- return (r.interval>1?'每 '+r.interval+' 个月':'每月')+' '+Number(r.first?.slice(-2)||1)+' 日'+(r.scheduledOnly?'':'截止')
+ return (r.interval===6?'每半年 · ':r.interval===12?'每年 · ':r.interval>1?'每 '+r.interval+' 个月 · ':'每月 ')+(r.first?.endsWith('-31')?'最后一天':Number(r.first?.slice(-2)||1)+' 日')+(r.scheduledOnly?'':'截止')
 }
 function scopePicker(r){
  return '<div class="repeatBox"><label>重复 · '+safe(repeatLabel(r))+'<select name="seriesRange" aria-label="修改范围"><option value="one">仅本次</option><option value="future">本次及以后</option><option value="all">整个系列</option></select></label><small>应用到同步范围内的各期和后续新建项。完成状态和日期单独管理。</small></div>'
@@ -6367,6 +6408,14 @@ function googleDetail(x,draft,move){
   const stop=document.createElement('button')
   stop.type='button';stop.className='link';stop.textContent='停止后续生成'
   stop.onclick=()=>stopSeries(series)
+  if(!event&&series.kind==='monthly'&&series.members&&!x.done){
+   form.querySelector('.repeatBox').insertAdjacentHTML('beforeend','<label>从本次起改为<select name="newInterval">'+monthChoices(series.interval||1)+'</select></label>')
+   el.newInterval.onchange=async()=>{
+    const value=+el.newInterval.value
+    el.newInterval.value=series.interval||1
+    if(value!==(series.interval||1)&&allowClose())await changeInterval(x,series,value)
+   }
+  }
   form.querySelector('.repeatBox').append(stop)
  }
  if(event&&!draft&&!move&&!series){
@@ -6392,6 +6441,10 @@ function googleDetail(x,draft,move){
   convert.type='button';convert.className='link';convert.textContent='转为任务 ›'
   convert.onclick=()=>{if(allowClose())convertCalendar(x)}
   tools.append(convert)
+ }
+ // A single dated task can start repeating here, not only when it is first created.
+ if(!event&&!draft&&!move&&!series&&!x.done&&!x.parent){
+  form.querySelector('.formrow').insertAdjacentHTML('afterend','<div class="repeatBox taskRepeat"><label>重复<select name="monthInterval">'+monthChoices(0,true)+'</select></label><small hidden>从本次日期起，滚动生成未来 12 个月。短月没有这一天时用最后一天。</small></div>')
  }
  if(!event&&!draft&&!move&&canConvertTask(x)){
   const convert=document.createElement('button')
@@ -6455,9 +6508,45 @@ function googleDetail(x,draft,move){
    const first=taskStart(el.scheduled.value,el.deadline.value,googleToday())
    $('#taskDay').textContent=!day?'在「未设日期」中显示':day<googleToday()?'只同步今天及以后的任务。':first<day?'时间轴显示 '+first+' 至 '+day+'，底部为截止日。':'时间轴按'+(el.deadline.value?'截止日':'计划日')+'显示 · '+day
   }
-  form.dataset.dirty=Object.keys(changes()).length||el.calFreq?.value==='lunar'?'1':''
+  if(el.monthInterval)form.querySelector('.taskRepeat small').hidden=!el.monthInterval.value
+  form.dataset.dirty=Object.keys(changes()).length||el.calFreq?.value==='lunar'||el.monthInterval?.value?'1':''
   const end=event?el.last.value:el.deadline.value||el.scheduled.value
   submit.disabled=!!end&&end<googleToday()||!form.dataset.dirty||!el.taskTitle.value.trim()||!!form.dataset.blocked
+ }
+ async function startRepeat(delta){
+  const interval=+el.monthInterval.value,title=el.taskTitle.value.trim()
+  if(!(el.deadline.value||el.scheduled.value)||el.done.checked){error.textContent='重复的任务需要日期，并且未完成。';return}
+  if(googleBusy||pendingEdits){error.textContent='正在同步，请稍后再保存。';return}
+  // Later items copy these notes, so the project and priority have to be in them.
+  const note=taskNote(delta.notes??x.notes),shown=googleDisplay(x)
+  if(note.text.includes('[WenruiOS Time]')){error.textContent='描述中有无法识别的设置，请先核对原备注。';return}
+  if(!note.display&&shown)note.display={pid:shown.pid||'',priority:shown.priority||'low',countdown:!!shown.countdown}
+  const notes=writeTimeNote(note)
+  if(notes.length>8192){error.textContent='Google 备注最多 8192 个字符。';return}
+  for(const [k,v] of Object.entries({title,notes})){if(v===(x[k]??''))delete delta[k];else delta[k]=v}
+  const target={...x,title,notes,scheduled:el.scheduled.value,deadline:el.deadline.value}
+  const plan=repeatRule(target,interval)
+  if(!confirm('「'+title+'」'+repeatLabel(plan)+' · 从 '+plan.first+' 起\n会自动在 Google Tasks 生成未来 12 个月的各期，直到停止。'))return
+  googleBusy=true;form.dataset.busy='1';submit.disabled=true;error.textContent='正在保存…'
+  let edited=false
+  try{
+   let row=x
+   if(Object.keys(delta).length){
+    const {item,matched,cached}=await googleRequest('edit',{key:x.key,etag:x.etag,changes:delta})
+    if(!matched||!cached)throw Error('409')
+    row=item;edited=true
+   }
+   acceptGoogle(await googleRequest('rolling',repeatRule(row,interval)))
+   acceptGoogle(await googleRequest('sync'))
+   delete form.dataset.busy
+   modal.close()
+   const made=googleData.rolling?.find(r=>r.members&&Object.hasOwn(r.members,x.key))
+   if(!made||made.error)rollingPanel()
+   else editNotice('已设为'+repeatLabel(made),2500)
+  }catch{
+   form.dataset.blocked='1'
+   error.textContent=(edited?'内容已保存，但重复没有设好。':'没有保存。')+'可能已有同名的重复事项，或内容刚被更改。请重新打开核对。'
+  }finally{googleBusy=false;delete form.dataset.busy;await refreshGoogle('status')}
  }
  form.oninput()
  form.onsubmit=async e=>{
@@ -6470,6 +6559,7 @@ function googleDetail(x,draft,move){
    }
    return previewSeriesChange(x,series,el.seriesRange.value,{text:el.description.value})
   }
+  if(el.monthInterval?.value)return startRepeat(delta)
   if(event&&el.eventDone.checked&&(el.calFreq?.value||delta.recurrence)){error.textContent='请先保存重复规则，再单独完成某一次。';return}
   if(el.calFreq?.value==='lunar'){
    try{delta.recurrence=await previewLunar(form,el.first.value)}catch(err){error.textContent=err.message;return}
