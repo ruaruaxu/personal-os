@@ -6,7 +6,7 @@ Two small web apps for running your own time and money. Fork them, change one fi
 
 ![Time](assets/time-en.webp)
 
-**Time** puts all-day events, to-dos and projects on one timeline. Deadlines catch fire as they approach.
+**Time** works in days. It puts all-day events, to-dos and projects on one timeline, and deadlines catch fire as they approach. Keep meetings and anything else with a clock time in your calendar app, which can also remind you. The two are made to be used together.
 
 ![Money](assets/money-en.webp)
 
@@ -60,6 +60,7 @@ claude mcp add --transport http personal-os http://127.0.0.1:8787/mcp
 Now ask in your own words:
 
 - "Lunch, 12.50, on the credit card."
+- "Here is a photo of a receipt. Record it."
 - "Move the paper deadline to Friday."
 - "Where did my money go this month, and how does it compare with last month?"
 

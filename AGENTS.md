@@ -11,7 +11,11 @@ Use the `personal-os` MCP tools. If they are missing, ask the user to run `node 
 3. Wait for a clear yes to that preview. A request to record something is not a yes.
 4. Save with the matching `_confirmed` tool and the unchanged arguments, then report the status it returns.
 
+From a photo of a receipt, record the total as one entry on the printed date, put the shop and items in the memo, and check for a duplicate. Ask about anything you cannot read.
+
 Paying a credit card is `repay`, never `expense`. When a save cannot be confirmed, read again before retrying. Nothing can be deleted, so mark items done or tell the user where to remove them.
+
+Time works in days and sends no reminders. When something has a clock time, or the user wants to be reminded, suggest their calendar app and offer to add it there if you have access.
 
 ## Answering questions about money
 
