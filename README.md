@@ -4,7 +4,7 @@
 
 Two small web apps for running your own time and money. Fork them, change one file, and make them yours. Then let an assistant such as Codex or Claude keep them up to date.
 
-[Try it](https://personalos.wenruixu.com) in English or Chinese, on a computer or a phone.
+[Try it](https://personalos.wenruixu.com) on a computer or a phone. It opens in English, and a button at the top switches to Chinese.
 
 ![Time](assets/time-en.webp)
 

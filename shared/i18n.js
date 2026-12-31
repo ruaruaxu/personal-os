@@ -3,7 +3,7 @@
   let saved
   try { saved = localStorage.getItem('lang') } catch {}
   const asked = new URLSearchParams(location.search).get('lang')
-  const lang = ['en', 'zh'].includes(asked) ? asked : saved || (/^zh/i.test(navigator.language) ? 'zh' : 'en')
+  const lang = ['en', 'zh'].includes(asked) ? asked : saved || 'en'
   if (asked) try { localStorage.setItem('lang', lang) } catch {}
   const english = lang === 'en'
   document.documentElement.lang = english ? 'en' : 'zh-CN'
