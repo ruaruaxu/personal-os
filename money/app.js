@@ -2462,9 +2462,10 @@ function positionAppMenu() {
     const drawer=$('.railInner footer')
     drawer.append(menu,$('.save'),$('.historyTools'))
     strip.append(title.querySelector('button.mobile'),label,...[$('.barActions .scope'),$('.balanceEye'),settings].filter(Boolean))
-    bar.prepend(strip)
+    // Outside the scrolling page, so nothing is fixed over the phone's status bar.
+    $('#app').prepend(strip)
     const risk=$('.riskBadge')
-    if(risk) strip.after(risk)
+    if(risk) bar.prepend(risk)
     const notice=$('.dateNotice')
     if(notice) bar.append(notice)
     if(page==='accounts') $('.pageFrame>.modes')?.remove()

@@ -6,6 +6,7 @@
 <title>WenruiOS</title>
 <meta name="description" content="Two apps Wenrui Xu designed to run his own time and money. Open them and play with invented data.">
 <link rel="icon" href="time/icon-192.png">
+<script src="shared/config.js"></script>
 <script src="shared/i18n.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -46,8 +47,8 @@ footer p{margin:0 0 8px;max-width:46em}
 <body>
 <header><div class="wrap" data-front>
 <svg class="mark" xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 123 28" aria-hidden="true" fill="none" stroke="#172e52" stroke-width="3.55" stroke-linecap="round" stroke-linejoin="round"><path stroke="#245edb" d="M2.5 5.3 8.3 22 14 9.8 19.6 22 25.4 5.3"/><path stroke="#39aedc" d="M19.6 22 25.4 5.3"/><path d="M28.2 16.1h10.3c.1-3.8-2.1-6.1-5.4-6.1-3.2 0-5.6 2.6-5.6 6.1 0 3.9 2.5 6.3 6.1 6.3 1.8 0 3.2-.5 4.4-1.5M43.5 10.4V22m0-6.5c0-3.4 2-5.5 5-5.5 2.7 0 4.6 1.9 4.6 5v7M58.8 10.4V22m0-5.4c0-4.2 2-6.3 5.6-6.3M68.7 10.4v6.9c0 3.2 1.7 5.1 4.6 5.1 3 0 5-2.1 5-5.5m0-6.5V22M84.1 10.4V22"/><circle cx="84.1" cy="5" r="2.05" fill="#245edb" stroke="none"/><g stroke="#245edb"><ellipse cx="99" cy="13.7" rx="8.1" ry="8.8"/><path d="M120.2 7.1c-3.8-3.4-10-2.3-10 2 0 5.8 10.7 3.1 10.7 9 0 4.8-7.6 5.8-11.2 1.9"/></g></svg>
-<h1 data-zh="我给自己的生活写了一套软件">The software I made to run my own life.</h1>
-<p data-zh="Time 装下每个项目、每个截止日期和每次出门。Money 装下两种货币的每个账户。我每天都在用，每一处都按我喜欢的样子画。">Time holds every project, deadline and trip. Money holds every account in two currencies. I use both every day, and I drew them the way I like to see things.</p>
+<h1 data-zh="一套可以改成<br>你自己的 Personal OS">A personal OS you can make your own.</h1>
+<p data-zh="Time 管时间，Money 管钱。都是普通的网页文件，复制一份，换上你的名字、颜色和内容就能用。">Time looks after your days and Money looks after your accounts. Both are plain web files. Copy them, then add your own name, colors and plans.</p>
 <p id="hello" aria-live="polite"></p>
 <div class="go"><a href="time/" data-zh="打开 Time">Open Time</a><a href="money/" data-zh="打开 Money">Open Money</a></div>
 
@@ -80,14 +81,14 @@ footer p{margin:0 0 8px;max-width:46em}
 <path d="M480 200Q640 187 719 178T877 158Q907 147 960 155V200Z" fill="#193b66"/>
 <g fill="#193b66"><use href="#trees" x="812" y="126"/><use href="#trees" transform="translate(896 72) scale(1.9)"/><use href="#pine" transform="translate(949 43) scale(2.5)"/><use href="#trees" x="650" y="145"/></g></svg></div></header>
 <main class="wrap">
-<section><div class="copy"><h2 data-zh="Time 把 Google 日历和待办连成一条时间轴">Time turns Google Calendar and Tasks into one timeline</h2><p data-zh="Google 日历里的全天日程和 Google Tasks 里的待办，会自动排到时间轴上，和我的项目并排。在这里改日期、勾完成，Google 那边也跟着变。截止日期越近，火烧得越旺。">All-day events from Google Calendar and to-dos from Google Tasks land on the timeline beside my projects. Change a date or finish a task here and Google follows. The closer a deadline gets, the higher its flames.</p></div>
+<section><div class="copy"><h2 data-zh="Time 把 Google 日历和待办连成一条时间轴">Time turns Google Calendar and Tasks into one timeline</h2><p data-zh="全天日程、待办和项目排在同一条时间轴上，截止日期越近，火烧得越旺。接上 Google 日历和 Google Tasks 以后，两边会一起更新。这里展示的是样例。">All-day events, to-dos and projects share one timeline, and the closer a deadline gets, the higher its flames. Connected to Google Calendar and Tasks, both sides stay in step. This page shows a sample.</p></div>
 <a class="shot" href="time/"><img src="assets/time-en.webp" data-zh-src="assets/time.webp" width="1440" height="900" alt="Time, a vertical timeline with one column per project and a flame above an approaching deadline"></a></section>
-<section><div class="copy"><h2 data-zh="Money 看得到现在，也看得到接下来">Money shows where I stand and where I am heading</h2><p data-zh="一本复式账，同时管美元和人民币。虚线告诉我，付完房租、领完工资、还完信用卡之后，还剩多少。">A double-entry ledger keeps dollars and yuan in one book. The dashed line is what rent, pay and card bills will do to the balance next.</p></div>
-<a class="shot" href="money/"><img src="assets/money-en.webp" data-zh-src="assets/money.webp" width="1440" height="900" alt="Money, showing net worth, a cash forecast and monthly income against spending"></a></section>
+<section><div class="copy"><h2 data-zh="Money 看得到现在，<br>也看得到接下来">Money shows where you stand and what comes next</h2><p data-zh="一本复式账，同时管美元和人民币。桑基图画出钱在哪里，虚线画出付完房租和账单之后还剩多少。">A double-entry ledger keeps dollars and yuan in one book. The Sankey diagram shows where the money sits, and the dashed line shows what rent and bills will leave.</p></div>
+<a class="shot" href="money/"><img src="assets/money-en.webp" data-zh-src="assets/money.webp" width="1440" height="1724" alt="Money, showing net worth, a forecast, a Sankey diagram of where the money is, and every account"></a></section>
 <section class="phones"><a class="shot" href="time/"><img src="assets/time-phone-en.webp" data-zh-src="assets/time-phone.webp" width="390" height="844" alt="Time on a phone, listing today’s events and tasks"></a><a class="shot" href="money/"><img src="assets/money-phone-en.webp" data-zh-src="assets/money-phone.webp" width="390" height="844" alt="Money on a phone, showing available cash and net worth"></a>
-<div><h2 data-zh="都能装进口袋">Both fit in a pocket</h2><p data-zh="在手机上，Time 先看今天，Money 先看能花的钱。">On a phone, Time opens on today and Money opens on the cash I can spend.</p></div></section>
+<div><h2 data-zh="都能装进口袋">Both fit in a pocket</h2><p data-zh="在手机上，Time 先看今天，Money 先看能花的钱。">On a phone, Time opens on today and Money opens on the cash you can spend.</p></div></section>
 </main>
-<footer><div class="wrap"><p data-zh="这里的账户、计划和人都是编的，也没有连接 Google，随便改。改动只留在你的浏览器标签页里，刷新就复原。">Every account, plan and person in this copy is invented, and it is not connected to Google. Change anything you like. Your edits stay in your browser tab and disappear when you reload.</p><p data-zh="设计：<a href='https://wenruixu.com'>徐文睿</a>">Designed by <a href="https://wenruixu.com">Wenrui Xu</a>.</p></div></footer>
+<footer><div class="wrap"><p data-zh="想要一份自己的？<a href='https://github.com/ruaruaxu/personal-os#make-it-yours'>从一个配置文件开始</a>。">Want your own? <a href="https://github.com/ruaruaxu/personal-os#make-it-yours">Start with one file</a>.</p><p data-zh="这里的账户、计划和人都是编的，也没有连接 Google，随便改。改动只留在你的浏览器标签页里，刷新就复原。">Every account, plan and person in this copy is invented, and it is not connected to Google. Change anything you like. Your edits stay in your browser tab and disappear when you reload.</p><p data-zh="设计：<a href='https://wenruixu.com'>徐文睿</a>">Designed by <a href="https://wenruixu.com">Wenrui Xu</a>.</p></div></footer>
 <script src="shared/joy.js"></script>
 <script>if(i18n.lang==='zh'){document.documentElement.classList.add('zh');for(const el of document.querySelectorAll('[data-zh]'))el.innerHTML=el.dataset.zh;for(const el of document.querySelectorAll('[data-zh-src]'))el.src=el.dataset.zhSrc}</script>
 </body>

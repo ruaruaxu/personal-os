@@ -2,6 +2,9 @@
 import { blank, merge, check } from './model.js'
 let rev = 0, data = blank()
 const logs = [], files = new Map()
+// With keepEdits on in shared/config.js, the ledger stays in this browser. Attachments do not.
+const shelf = globalThis.personalOS?.keepEdits ? 'personalos.money' : ''
+if (shelf) try { ({ rev, data } = JSON.parse(localStorage.getItem(shelf)) || { rev, data }) } catch {}
 const reply = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'content-type': 'application/json' } })
 async function serve(url, init = {}) {
   const [part, key] = url.pathname.slice(url.pathname.indexOf('/api/') + 5).replace(/^demo\//, '').split('/')
@@ -21,6 +24,7 @@ async function serve(url, init = {}) {
     data = next
     const summary = [...new Set(diff.map(x => x[0]))].join(' · ') + ' × ' + diff.length
     logs.unshift({ rev: ++rev, stamp: new Date().toISOString(), summary })
+    if (shelf) localStorage.setItem(shelf, JSON.stringify({ rev, data }))
     return reply({ rev, summary, backup: null })
   } catch (e) { return reply({ error: e.message }, 400) }
 }

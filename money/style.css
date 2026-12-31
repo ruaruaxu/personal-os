@@ -6256,13 +6256,13 @@ dialog .trPanel .trGrid{min-width:400px}
 .rail.open{z-index:20;overflow-y:auto}
 .rail.open .railInner{min-height:100%;height:auto}
 .rail.open .scene{display:none}
-.main .bar .phoneTools summary{list-style:none}
-.main .bar .phoneTools summary::-webkit-details-marker{display:none}
+#app>.phoneTools summary{list-style:none}
+#app>.phoneTools summary::-webkit-details-marker{display:none}
 .main .home .hero .comboWrap .trendFrame,.main .ledgerTrend .trendFrame{margin-inline:44px}
 .main .home .hero .comboWrap .trendPlot,.main .ledgerTrend .trendPlot{font-size:11px;height:230px}
 .main .home .hero .comboWrap .trendPlot :is(span,em),.main .ledgerTrend .trendPlot span{font-size:11px}
 .main .bar .phoneStatus .save:not(.busy){display:inline-flex;font-size:12px}
-.main .phoneTools button.settingsButton{font-size:0;gap:0}
+#app>.phoneTools button.settingsButton{font-size:0;gap:0}
 
 .main .accountTime{justify-content:flex-start}
 .main .accountTime .assetScope button{padding-inline:7px}
@@ -6293,9 +6293,9 @@ dialog .trPanel .trGrid{min-width:400px}
 .main .mergedBalance .fxShares .fxItem>:is(span,b){font-size:12px!important}
 .main .mergedBalance .fxShares .fxHeading{font-size:11px}
 .main .bar .accountTime{order:2;flex-basis:100%;margin-top:5px}
-.main .phoneTools .settingsButton span,.main .phoneTools summary::after{display:none}
-.main .bar .phoneTools{position:relative;z-index:2}
-.main .bar .phoneTools .osApps{position:relative;z-index:auto}
+#app>.phoneTools .settingsButton span,#app>.phoneTools summary::after{display:none}
+#app>.phoneTools{position:relative;z-index:2}
+#app>.phoneTools .osApps{position:relative;z-index:auto}
 .main .bar .phoneStatus .historyTools{border:0;padding:0}
 .main .worthTrend .trendHeader::after{content:"点按查看金额，再点同一期看明细。左右滑动平移。";display:block;flex-basis:100%;font-size:12px;color:var(--muted)}
 dialog:has(.quickEntry){width:100%;max-width:100%;margin:auto auto 0;border-radius:18px 18px 0 0}
@@ -6324,13 +6324,13 @@ dialog .quickEntry .foot{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 body {background:#f3f6fb}
 .main {padding:0 14px calc(94px + env(safe-area-inset-bottom));font-size:14px;line-height:1.45}
 .main .bar {margin:0 -14px 14px;padding:calc(6px + env(safe-area-inset-top)) 14px 10px;gap:7px;background:white;border-bottom:1px solid var(--line)}
-.main .bar .phoneTools{gap:2px;align-items:center;z-index:auto}
-.main .bar .phoneTools strong{flex:1;min-width:0;font-size:20px;letter-spacing:-.4px;color:var(--ink)}
-.main .bar .phoneTools button{min-height:42px;min-width:36px;padding:5px;color:#36516f}
-.main .bar .phoneTools button.mobile{font-size:20px;margin-left:-6px}
-.main .bar .phoneTools button.scope{display:block;border:0;background:#f1f5fc;border-radius:18px;padding:6px 10px;min-height:32px;max-width:37%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.main .bar .phoneTools button.settingsButton{font-size:0}
-.main .bar .phoneTools button.settingsButton span,.main .bar>.row>h1,.main .bar>.row>.badge,.main .bar .barActions,.main .bar>.row:not(:has(.timebar,.modes,.backAccounts)){display:none}
+#app>.phoneTools{gap:2px;align-items:center;z-index:auto}
+#app>.phoneTools strong{flex:1;min-width:0;font-size:20px;letter-spacing:-.4px;color:var(--ink)}
+#app>.phoneTools button{min-height:42px;min-width:36px;padding:5px;color:#36516f}
+#app>.phoneTools button.mobile{font-size:20px;margin-left:-6px}
+#app>.phoneTools button.scope{display:block;border:0;background:#f1f5fc;border-radius:18px;padding:6px 10px;min-height:32px;max-width:37%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app>.phoneTools button.settingsButton{font-size:0}
+#app>.phoneTools button.settingsButton span,.main .bar>.row>h1,.main .bar>.row>.badge,.main .bar .barActions,.main .bar>.row:not(:has(.timebar,.modes,.backAccounts)){display:none}
 .main .bar>.row{margin:0;padding:0;justify-content:space-between}
 .main .bar>button.riskBadge{display:flex;align-items:center;text-align:left;min-width:0;width:100%;padding:8px 12px;min-height:36px;border:0;border-radius:12px;color:#915200;background:#fff5df;white-space:nowrap;overflow:hidden}
 .main .bar>button.riskBadge:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:9px}
@@ -6434,8 +6434,8 @@ dialog .quickEntry #entries .pickChips button{flex-direction:column;gap:4px;padd
 
 @media screen and (max-width:820px){
 
-.main .bar .phoneTools strong{font-size:clamp(16px,4.8vw,20px);white-space:nowrap}
-.main .bar .phoneTools strong small{display:inline-block;margin-left:5px;font-size:11px;vertical-align:middle;padding:2px 4px;border-radius:4px;color:#265db5;background:#e7f1ff}
+#app>.phoneTools strong{font-size:clamp(16px,4.8vw,20px);white-space:nowrap}
+#app>.phoneTools strong small{display:inline-block;margin-left:5px;font-size:11px;vertical-align:middle;padding:2px 4px;border-radius:4px;color:#265db5;background:#e7f1ff}
 .main .fixedList .fixedTop{display:grid;gap:12px;padding:12px}
 .main .fixedList .fixedTop>.primary{width:100%;min-height:38px}
 .main .fixedList .fixedTop .assetTotals{width:100%}
@@ -6456,8 +6456,8 @@ dialog .quickEntry #entries .pickChips button{flex-direction:column;gap:4px;padd
 @media screen and (max-width:820px){
 
 /* Phone-sized controls for the shared account and transaction views. */
-.main .bar .phoneTools button.scope{min-height:36px;max-width:40%;font-size:13px}
-.main .bar .phoneTools :is(button.balanceEye,button.settingsButton,button.mobile){width:39px}
+#app>.phoneTools button.scope{min-height:36px;max-width:40%;font-size:13px}
+#app>.phoneTools :is(button.balanceEye,button.settingsButton,button.mobile){width:39px}
 .main .bar .accountTime :is(select,.snapshotDate,.phoneFilters>summary){min-height:39px}
 .main .bar .accountTime .phoneFilters[open]>div{box-shadow:0 10px 28px #10254a26}
 .main .home .hero .phonePair b{font-size:clamp(15px,4.4vw,19px);overflow-wrap:anywhere}
@@ -6541,14 +6541,13 @@ dialog .foot button{min-height:44px}
 html{background:white}
 body:has(#app .phoneTools){overflow:hidden;height:100dvh}
 body:has(.dateNotice)::after{box-shadow:inset 0 0 0 1px rgb(var(--edge) / .32)}
-#app .main:has(.phoneTools){position:absolute;inset:calc(53px + env(safe-area-inset-top)) 0 calc(52px + env(safe-area-inset-bottom));min-height:0;overflow:auto;overscroll-behavior-y:contain;padding-bottom:24px}
 #app .main .pageBody{padding-bottom:0}
 #app .main .bar{background:#fff;box-shadow:none;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-block:6px 10px;gap:6px;margin-bottom:12px}
-#app .main .bar .phoneTools{position:fixed;inset:0 0 auto;z-index:10;width:auto;height:calc(53px + env(safe-area-inset-top));padding:calc(4px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--line);box-shadow:none;background:white;color:var(--ink);text-shadow:none}
-#app .main .phoneTools strong{color:var(--ink);font-size:clamp(17px,5vw,20px)}
-#app .main .phoneTools :is(.settingsButton,.balanceEye,button.mobile){height:44px;width:42px;color:#245294;border:0}
-#app .main .bar .phoneTools button.scope{font-size:14px;border-radius:12px}
-#app .main .bar .phoneTools button.scope::after{display:inline-block;margin:0 2px 3px 7px;transform:rotate(45deg)}
+#app>.phoneTools{position:fixed;inset:0 0 auto;z-index:10;width:auto;height:calc(53px + env(safe-area-inset-top));padding:calc(4px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--line);box-shadow:none;background:white;color:var(--ink);text-shadow:none}
+#app>.phoneTools strong{color:var(--ink);font-size:clamp(17px,5vw,20px)}
+#app>.phoneTools :is(.settingsButton,.balanceEye,button.mobile){height:44px;width:42px;color:#245294;border:0}
+#app>.phoneTools button.scope{font-size:14px;border-radius:12px}
+#app>.phoneTools button.scope::after{display:inline-block;margin:0 2px 3px 7px;transform:rotate(45deg)}
 #app .main .bar .accountTime :is(select,.snapshotDate,.phoneFilters>summary){min-height:42px;border-radius:12px}
 #app .main .home .homeTop .hero .worthFigures>section.dueDeck{margin:0}
 #app .main .home .homeTop .hero .worthFigures>.phoneWorth{background:linear-gradient(115deg,#143e94,#2464d7);border-radius:18px;box-shadow:0 3px 9px #1448ae12}
@@ -6614,7 +6613,7 @@ button.passRecord{display:block;text-align:left;white-space:normal;min-height:44
 
  #app .bottom.mobile button.fab svg{background:#195fda;color:white}
  #app .bottom.mobile button.fab::after{color:#155bd7}
- #app .main .phoneTools button.scope{min-height:40px}
+ #app>.phoneTools button.scope{min-height:40px}
  #app .main .bar .modes button,#app .main .pageFrame>.modes button{min-height:40px;font-size:14px}
  #app .main :is(.ledgerList,.cal,.fixedList,.policyItem,.partyList,.installmentPanel,.mr) button.link{min-height:38px}
  #app .main :is(.partyRow,.accountGroup)>summary{min-height:48px}
@@ -6729,3 +6728,124 @@ dialog .quickEntry .pickChips button:hover{background:#f3f7ff}
 .main .cal .days button{gap:1px}
 }
 /* finish:end */
+
+/* phone:start  One rhythm for every Money page on a phone: 16px cards, 12px gaps, three text sizes. */
+@media screen and (max-width:820px){
+/* The same structure as Time: the page itself is the column, and a solid sticky header is its
+   first child. iOS 26 fades the top edge of a page unless it finds such a header there. */
+body:has(#app>.phoneTools){display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#f4f6fa}
+#app:has(>.phoneTools){display:contents}
+#app>.phoneTools{position:sticky;inset:0 auto auto;flex:none;order:-1;z-index:20;width:auto;height:auto;min-height:52px;box-sizing:border-box;padding:calc(4px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));gap:2px;align-items:center;background:#fff;border:0;border-bottom:1px solid #e9edf4;box-shadow:none}
+#app>.phoneTools button.scope{flex:none;height:36px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:#f0f4fb;color:#2b4468;font-size:14px;font-weight:600}
+#app>.phoneTools button.scope::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#app>.phoneTools strong{flex:1;min-width:0;font-size:19px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;color:var(--ink)}
+#app:has(>.phoneTools)>.main{position:relative;inset:auto;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;margin:0;padding:0 14px 24px;background:#f4f6fa}
+#app:has(>.phoneTools)>.bottom.mobile{position:relative;inset:auto;flex:none;border-top:1px solid #e9edf4}
+/* Tab bar: no filled plate. The current tab turns blue and its icon takes a light tint. */
+#app .bottom.mobile{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;box-sizing:border-box;height:calc(59px + env(safe-area-inset-bottom));padding:0 max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left));background:#fff;border:0;border-top:1px solid #e9edf4;box-shadow:none}
+#app .bottom.mobile button:not(.fab){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:58px;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#66768f;font-size:11px;font-weight:500;line-height:1.2;letter-spacing:.2px;-webkit-tap-highlight-color:transparent}
+#app .bottom.mobile button:not(.fab) svg{width:26px;height:26px;padding:0;margin:0;border-radius:0;background:none;color:inherit;stroke-width:1.7;transition:transform .16s}
+#app .bottom.mobile button.active{color:#1f5cdc;font-weight:650}
+#app .bottom.mobile button.active svg{background:none;color:inherit;fill:#1f5cdc24;stroke-width:1.9}
+#app .bottom.mobile button:active svg{transform:scale(.9)}
+#app .bottom.mobile button.fab{display:grid;place-items:center;justify-self:center;width:52px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:16px;background:linear-gradient(160deg,#3775ee,#1c55cf);box-shadow:0 6px 14px -6px #1c55cf99;font-size:0;-webkit-tap-highlight-color:transparent}
+#app .bottom.mobile button.fab :not(svg,svg *){display:none}
+#app .bottom.mobile button.fab::before,#app .bottom.mobile button.fab::after{content:none}
+#app .bottom.mobile button.fab svg{width:24px;height:24px;padding:0;margin:0;border-radius:0;background:none;color:#fff;stroke-width:2.4;transition:transform .16s}
+/* Filters rest on the page instead of in a second white band. */
+#app .main .bar{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;padding:0;background:none;border:0}
+#app .main .bar>*{margin:0}
+#app .main .bar:has(>.row :is(.timebar,.modes,.backAccounts),>.riskBadge:not(.level3),>.dateNotice){padding-top:12px}
+#app .main .bar>button.riskBadge.level3{display:none}
+#app .main .bar>button.riskBadge{width:100%;box-sizing:border-box;border-radius:14px;padding:10px 14px;font-size:14px}
+#app .main .bar>.row:not(:has(.timebar,.modes,.backAccounts)){display:none}
+#app .main .pageFrame{margin:0;padding:12px 0 0}
+#app .main .accountTime{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#app .main .bar .accountTime :is(select,.snapshotDate,.phoneFilters>summary){display:flex;align-items:center;justify-content:center;width:100%;height:38px;min-height:38px;box-sizing:border-box;margin:0;padding:0 8px;border:0;border-radius:12px;background:#fff;color:#2b4468;font-size:14px;font-weight:500;text-align:center;text-align-last:center;line-height:38px;box-shadow:none;white-space:nowrap}
+#app .main .bar .accountTime select{display:block;padding-right:20px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%236b7f9c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none}
+/* Cards */
+#app .main .pageFrame :is(.panel:not(.accountGroup,.fixedList),.phoneCompare,.cashWindow,.worthTrend,.home .homeTop .hero .worthFigures>section:not(.phoneWorth)):not(.hero){margin:0 0 12px!important;padding:16px!important;box-sizing:border-box;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px #1b315c0a}
+/* The cards carry the spacing, so the containers add none. */
+#app .main .pageFrame :is(.worthFigures,.worthBody,.rangeBody,.liabilityColumn,.assetColumn,.accountColumns,.mrPair,.mr,.homeTop,.returnOverview){row-gap:0}
+#app .main .home .homeTop .hero .worthFigures>.phoneWorth{margin:0 0 12px}
+#app .main .mr>:not(.panel){margin-bottom:12px}
+#app .main .mr>.mrPair{margin-bottom:0}
+#app .main .pageFrame .panel.hero{padding:0!important;margin:0;border:0;background:none;box-shadow:none}
+#app .main .home .homeTop .hero .worthFigures>.phoneWorth{padding:18px 18px 16px!important;border-radius:20px;background:linear-gradient(140deg,#17429f,#2566dd);box-shadow:0 8px 20px -10px #1a4bb080}
+#app .main .phoneWorth .phoneCash b{font-size:clamp(30px,9vw,38px);font-weight:700;letter-spacing:-1px}
+#app .main .phoneWorth .phoneNet strong{font-size:17px}
+#app .main .pageFrame .panel h2,#app .main .summaryHeader h2,#app .main .dueDeck header{font-size:17px;font-weight:650;letter-spacing:-.2px;margin:0;color:var(--ink)}
+#app .main .monthlyStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#app .main .monthlyStats .metric{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;margin:0;padding:0}
+#app .main .monthlyStats .metric:last-child{align-items:flex-end}
+#app .main .monthlyStats .metric strong{font-size:clamp(14px,4.2vw,17px);letter-spacing:-.3px;white-space:nowrap}
+#app .main .monthlyStats .muted{font-size:13px;font-weight:400;color:var(--muted)}
+/* Account groups */
+#app .main .pageFrame :is(.accountGroup,.fixedList){margin:0 0 12px!important;padding:0!important;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px #1b315c0a;overflow:hidden}
+#app .main .phoneCompare>summary{margin:-13px 0;font-size:clamp(12px,3.6vw,14px);white-space:nowrap}
+#app .main .phoneCompare[open]>summary{margin-bottom:0}
+#app .main .accountGroup>p{margin:0;padding:12px 16px}
+#app .main .accountColumns .accountGroup summary.periodHead{grid-template-columns:repeat(3,minmax(0,1fr)) 26px!important;margin:0;padding:14px 16px 12px!important;background:#fff;border:0;column-gap:5px}
+#app .main .accountColumns .periodHead::after{justify-self:end}
+#app .main .accountGroup[open]>summary.periodHead{border-bottom:1px solid #eef1f6}
+#app .main .periodHead .periodName{font-size:17px;font-weight:650}
+#app .main .periodHead .accountCount{flex:none;width:auto;min-width:20px;padding:0 6px;text-align:center;background:#eef3fb;color:#4a6285}
+#app .main .accountGroup .bankList{margin:0;padding:0 16px}
+#app .main .accountGroup .bankList>*{margin:0;padding-inline:0}
+#app .main .accountGroup .debtItem .debtSub{grid-template-columns:repeat(3,minmax(0,1fr)) 26px;padding:12px 0;column-gap:5px}
+#app .main .accountGroup .debtItem .debtSub>*{padding-inline:0}
+#app .main .accountGroup .bankList>*+*{border-top:1px solid #eef1f6}
+#app .main .accountGroup .debtItem+.debtItem{border-top:1px solid #eef1f6}
+/* Ledger, reports, assets */
+#app .main .modes{display:flex;width:100%;height:auto;box-sizing:border-box;margin:0 0 12px;padding:3px;gap:2px;border:0;border-radius:12px;background:#e6ebf4}
+#app .main .bar .modes{margin-bottom:0}
+#app .main .modes button{flex:1;min-width:0;height:36px;min-height:36px;margin:0;padding:0 6px;border:0;border-radius:10px;background:none;color:#4d6381;font-size:14px;font-weight:500;box-shadow:none}
+#app .main .modes button.chosen{background:#fff;color:#1b56c9;font-weight:650;border:0;box-shadow:0 1px 3px #1a2f5a24}
+#app .main .modes button::after{content:none}
+#app .main .ledgerBody>.panel:first-child{margin-top:0!important}
+#app .main .phoneRows>.phoneEntry:last-child,#app .main .ledgerList :is(tr,li,.txRow):last-child,#app .main .ledgerList tr:last-child td{border-bottom:0!important}
+/* The value bridge reads as a sum, one line per step. */
+#app .main .capitalBridge{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4px 14px;border:0;border-radius:12px;background:#f5f8fd}
+#app .main .capitalBridge>i{display:none}
+#app .main .capitalBridge>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;padding:9px 0;width:auto}
+#app .main .capitalBridge>div+i+div{border-top:1px solid #e6edf8}
+#app .main .capitalBridge>div>div{display:contents}
+#app .main .capitalBridge>div>small:last-child:not(:first-child):not(:only-child){flex-basis:100%;font-size:12px}
+#app .main .capitalBridge>div:last-child :is(small,b){font-weight:700;color:var(--ink)}
+/* Period pickers */
+#app .main .timebar:not(.accountTime){border:0;border-radius:12px;background:#fff;padding:3px}
+#app .main .panel .timebar:not(.accountTime){background:#f2f5fa}
+#app .main .timebar:not(.accountTime) select{border:0;background-color:transparent;box-shadow:none;font-weight:600}
+/* Drawer */
+.rail.open{border-radius:0 22px 22px 0;box-shadow:0 0 60px #0e234a40}
+.rail.open .railInner{padding:calc(18px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}
+.rail.open .railInner a.logo{padding:0 12px 14px;margin:0}
+.rail.open .railInner :is(.moneyTabs,.moneySpecial) button{border-radius:12px;font-size:15px}
+/* Sheets */
+body dialog[open]{border:0;border-radius:22px 22px 0 0}
+}
+/* phone:end */
+/* boot:start  The loading screen has the same shapes as the page that replaces it. */
+.boot{min-height:100dvh;background:#f4f6fa}
+.bootBrand{height:50px;background:#fff}
+.bootBrand>span{color:#2056bd;background:transparent;font-size:16px;font-weight:700;padding:0 3px;margin-left:20px}
+.bootBrand>span svg{width:21px;height:21px}
+.bootSheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-auto-rows:min-content;place-items:stretch;gap:14px;padding:70px 18px 18px;background:none}
+.bootSheet i{display:block;border-radius:16px;background:#fff;height:150px;animation:bootIn .25s .12s both,bootPulse 1.5s .4s ease-in-out infinite alternate}
+.bootSheet i:nth-of-type(1){grid-column:1/-1;height:420px}
+.bootSheet span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bootSheet span:before{content:none}
+@keyframes bootIn{from{opacity:0}}
+@keyframes bootPulse{to{background:#e9eef7}}
+@media (max-width:820px){
+.bootBrand{position:sticky;top:0;z-index:20;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;box-sizing:border-box;border-bottom-color:#e9edf4}
+.bootBrand>span{display:none}
+.bootSheet{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 14px 64px}
+.bootSheet::before{content:"";height:38px;background:linear-gradient(90deg,#fff calc(33.3% - 6px),transparent 0 33.3%,#fff 0 calc(66.6% - 4px),transparent 0 calc(66.6% + 3px),#fff 0);border-radius:12px}
+.bootSheet::after{content:"";position:fixed;inset:auto 0 0;height:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e9edf4;box-sizing:border-box}
+.bootSheet i{height:96px}
+.bootSheet i:nth-of-type(1){height:212px;border-radius:20px;background:linear-gradient(140deg,#17429f,#2566dd);animation:bootIn .25s .12s both}
+.bootSheet i:nth-of-type(4){height:230px}
+}
+@media (prefers-reduced-motion:reduce){.bootSheet i{animation:none}}
+/* boot:end */

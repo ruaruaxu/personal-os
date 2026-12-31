@@ -92,8 +92,32 @@
   }
   // The switch sits beside each app's own controls and returns after every redraw.
   const style = document.createElement('style')
-  style.textContent = '.langSwitch{flex:none;min-width:34px;height:30px;padding:0 8px;border:1px solid #c9dbfa;border-radius:8px;background:#fff;color:#1c4fb8;font:600 13px/1 "Helvetica Neue",Lato,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}.langSwitch:hover{background:#edf3fc}#topBar .langSwitch{order:5;z-index:2}.langSwitch.front{position:absolute;right:0;top:44px;height:36px;padding:0 14px;border-radius:10px;font-size:15px}' +
-    (english ? '#app .main .cal .timebar select:not([aria-label="Jump to stage"]){min-width:86px}.dayMode #topBar .wrap.row:before{content:"Today"!important}.main .hiddenAmounts :is(.trendPlot,.cashGraph)::after{content:"Chart hidden"!important}@media(max-width:760px){.main .fixedList .assetRow .itemCost:before{content:"Cost"!important}.main .fixedList .assetRow .assetValue:before{content:"Value"!important}.main .worthTrend .trendHeader::after{content:"Tap for amounts, tap again for entries. Swipe to pan."!important}.phoneTools strong small{display:none}}#topBar #nav button,.rail .moneyNav button,.rail .moneySpecial button{padding-inline:9px!important}.main .accountGroup .bankStart small,.main .accountGroup .bankDelta small,.main .accountGroup .bankValue small{white-space:nowrap}' : '')
+  style.textContent = '.langSwitch{flex:none;min-width:34px;height:30px;padding:0 8px;border:1px solid #c9dbfa;border-radius:8px;background:#fff;color:#1c4fb8;font:600 13px/1 "Helvetica Neue",Lato,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}.langSwitch:hover{background:#edf3fc}#topBar .langSwitch{order:5;z-index:2}@media(max-width:820px){#app>.phoneTools .langSwitch,#topBar .langSwitch{width:36px;min-width:36px;height:30px;min-height:30px;padding:0;margin:0 2px;border:1px solid #c9dbfa;border-radius:9px;background:#fff;color:#1c4fb8;font-size:13px}#app>.phoneTools strong small{display:none!important}#app>.phoneTools strong{overflow:hidden;text-overflow:ellipsis}#app>.phoneTools button.scope{padding:0 10px}#topBar .wrap.row{flex-wrap:nowrap}#topBar #historyTools{display:none}}.langSwitch.front{position:absolute;right:0;top:44px;height:36px;padding:0 14px;border-radius:10px;font-size:15px}' +
+    (english ? '@media(max-width:820px){#app .main .phoneCompare>summary{font-size:12.5px;letter-spacing:-.2px}}#app .main .cal .timebar select:not([aria-label="Jump to stage"]){min-width:86px}.dayMode #topBar .wrap.row:before{content:"Today"!important}.main .hiddenAmounts :is(.trendPlot,.cashGraph)::after{content:"Chart hidden"!important}@media(max-width:760px){.main .fixedList .assetRow .itemCost:before{content:"Cost"!important}.main .fixedList .assetRow .assetValue:before{content:"Value"!important}.main .worthTrend .trendHeader::after{content:"Tap for amounts, tap again for entries. Swipe to pan."!important}}#topBar #nav button,.rail .moneyNav button,.rail .moneySpecial button{padding-inline:9px!important}.main .accountGroup .bankStart small,.main .accountGroup .bankDelta small,.main .accountGroup .bankValue small{white-space:nowrap}' : '')
+  // Settings from config.js: the name in the corner and the main color.
+  const own = globalThis.personalOS || {}
+  if (own.color) style.textContent += ':root{--blue:' + own.color + '!important;--timeline-blue:' + own.color + '!important}'
+  style.textContent += '.ownName{font:750 19px/1 "Helvetica Neue",Lato,"Segoe UI",sans-serif;letter-spacing:-.6px;white-space:nowrap;color:var(--blue,#245edb)}header .ownName{font-size:26px}#topBar .ownName{font-size:19px}'
+  // A custom color turns every blue to its hue. Strong blues also take its depth, so white text stays readable.
+  const hsl = hex => { const [r, g, b] = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2; return [d ? (max === r ? (g - b) / d + 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 % 360 : 0, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l] }
+  const recolor = css => css.replace(/#([\da-f]{6})([\da-f]{2})?(?![\da-f])/gi, (all, hex, alpha) => { const [h, s, l] = hsl(hex); return h < 200 || h > 234 || s < .3 ? all : 'hsl(' + hue + ' ' + Math.round(s * vivid * 100) + '% ' + (depth(l) * 100).toFixed(1) + '%' + (alpha ? ' / ' + (parseInt(alpha, 16) / 255).toFixed(2) : '') + ')' })
+  let hue = 0, vivid = 1, ratio = 1
+  const depth = l => { const own = Math.min(l * ratio, .6), mix = Math.min(1, Math.max(0, (l - .62) / .2)); return own * (1 - mix) + l * mix }
+  function tint() {
+    if (!/^#[\da-f]{6}$/i.test(own.color || '')) return
+    const [h, s, l] = hsl(own.color.slice(1)); hue = Math.round(h); ratio = l / .5; vivid = Math.min(1, s / .72)
+    for (const sheet of document.querySelectorAll('style')) if (sheet !== style) sheet.textContent = recolor(sheet.textContent)
+    for (const link of document.querySelectorAll('link[rel=stylesheet]')) fetch(link.href).then(r => r.text()).then(css => { const copy = document.createElement('style'); copy.textContent = recolor(css); link.replaceWith(copy) })
+  }
+  function rename() {
+    if (!own.name || own.name === 'WenruiOS') return
+    for (const mark of document.querySelectorAll('svg.mark,#topBar .brand svg')) {
+      const text = document.createElement('span')
+      text.className = 'ownName'; text.textContent = own.name
+      mark.replaceWith(text)
+    }
+    if (/Wenrui ?OS/.test(document.title)) document.title = document.title.replace(/Wenrui ?OS/, own.name)
+  }
   document.head.append(style)
   function place() {
     const spot = document.querySelector('#topBar #textPrivacy') || document.querySelector('.phoneTools .balanceEye,.phoneTools .settingsButton') || document.querySelector('.railInner footer .save') || document.querySelector('header .wrap[data-front]')
@@ -105,6 +129,6 @@
     b.lang = 'zh-CN'; b.onclick = i18n.toggle
     if (spot.matches('[data-front]')) { b.classList.add('front'); spot.append(b) } else spot.before(b)
   }
-  const ready = () => { if (english) { visit(document.head); visit(document.body) } place(); new MutationObserver(place).observe(document.body, { childList: true, subtree: true }) }
+  const ready = () => { if (english) { visit(document.head); visit(document.body) } const redraw = () => { rename(); place() }; tint(); redraw(); new MutationObserver(redraw).observe(document.body, { childList: true, subtree: true }) }
   document.body ? ready() : addEventListener('DOMContentLoaded', ready)
 })()

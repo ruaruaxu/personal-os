@@ -1203,6 +1203,8 @@ XIRR 需异日正负现金流并能收敛，存在多个解时取从 # 起算的
 又进账了，今晚的火锅加份毛肚。 = Money in. Extra tripe tonight.
 家财万贯，不如会弹一首肖邦。 = All this money, and I would still rather play Chopin well.
 主题 = Topic
+⚙ 账户管理 = ⚙ Manage accounts
+账户管理 = Manage accounts
 默认 = default
 欠款填负数 = enter debts as negative
 含手续费 = fees included

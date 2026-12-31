@@ -1,46 +1,59 @@
-# WenruiOS
+# Personal OS
 
-Two apps I designed to run my own time and money. This is the public copy at [personalos.wenruixu.com](https://personalos.wenruixu.com), filled with invented data and a joke fortune of $88,888,888.88.
+Two small web apps for running your own time and money. Fork them, change one file, and make them yours.
+
+[Try it](https://personalos.wenruixu.com) in English or Chinese, on a computer or a phone.
 
 ![Time](assets/time-en.webp)
 
-- **Time** turns all-day events from Google Calendar and to-dos from Google Tasks into one timeline beside your projects. In my own copy, changes sync back to Google. This copy uses sample items and connects to nothing.
-- **Money** is a double-entry ledger in dollars and yuan. It tracks net worth, spending, investments and cards, and forecasts cash from upcoming bills and pay.
+**Time** puts all-day events, to-dos and projects on one timeline. Deadlines catch fire as they approach.
 
 ![Money](assets/money-en.webp)
 
-## Look around
+**Money** is a double-entry ledger in dollars and yuan. It draws where the money sits, tracks spending and investments, and forecasts cash from upcoming bills and pay.
 
-- The skyline changes with the hour and the holiday. Add `?festival=spring` or `?hour=21` to see another day.
-- Finish a task in Time, or click the net worth in Money five times.
+## Make it yours
 
-## Run it
+1. Fork this repository and delete `CNAME`, which points to my address.
+2. Edit `shared/config.js`.
 
-Serve this folder with any static file server and open the address it prints.
+   ```js
+   name: 'WenruiOS',   // your name for it
+   color: '',          // your main color, such as '#0f766e'
+   keepEdits: false,   // true keeps your edits in this browser
+   ```
 
-```bash
-python -m http.server 8000
-```
+3. Open it with any static file server, or publish it with GitHub Pages.
 
-Edits stay in the browser tab and reset on reload. Switch between Chinese and English at the top right.
+   ```bash
+   python -m http.server 8000
+   ```
 
-## How it is made
+There is no framework, account or build step. To go further:
 
-Plain HTML, CSS and JavaScript, with no framework and no build step.
-
-| Path | Contents |
+| To change | Edit |
 | --- | --- |
-| `time/index.html` | The Time app |
-| `time/demo.js` | Invented plans and an in-memory stand-in for the server |
-| `money/ledger.js` | Balances, currency conversion and reports |
-| `money/wealth.js` | Cash forecast, budgets, assets and policies |
-| `money/demo.js` | An invented ledger that always adds up to the same lucky number |
-| `shared/i18n.js`, `shared/en.js` | The language switch and the English text |
-| `shared/joy.js` | Holidays, evenings and small celebrations |
-| `shared/terms.js` | A fictional academic calendar built around today |
+| Projects, plans, notes and documents | `workspace` in `time/demo.js` |
+| Calendar events and to-dos | `google` in `time/demo.js` |
+| Accounts, spending and holdings | `money/demo.js`. `FORTUNE` is the net worth it adds up to. |
+| Terms and school dates | `shared/terms.js` |
+| Greetings, holidays and charms | `hello`, `scenes` and `charms` in `shared/joy.js` |
+| Words in either language | `shared/en.js` |
+| Balances, currency conversion and reports | `money/ledger.js` |
 
-My own copy adds sign-in, storage, backups and a bookkeeping interface for an AI assistant. Those parts stay private.
+## Before you rely on it
 
-Weather comes from [Open-Meteo](https://open-meteo.com). Bank names appear only as sample account labels.
+This copy is a working sample with invented data. With `keepEdits` on, your changes live in one browser and nowhere else, so clearing its data erases them. There is no sign-in, sync or backup, and nothing connects to Google or a bank.
 
-© Wenrui Xu
+To use it every day, replace the in-memory server in `time/demo.js` and `money/server.js` with your own. Both answer a few `/api/` requests, so any small backend will do. Keep real plans and accounts out of a public repository.
+
+## A few things to find
+
+- The skyline follows the hour and the holiday. Add `?festival=spring` or `?hour=21` to see another day.
+- Finish a task in Time, select the charm in Money, or click the net worth five times.
+
+## Credits
+
+Designed by [Wenrui Xu](https://wenruixu.com). Weather comes from [Open-Meteo](https://open-meteo.com). Bank names appear only as sample account labels.
+
+The code is available under the [MIT License](LICENSE). The WenruiOS name and wordmark are not included, so please give your copy its own name.

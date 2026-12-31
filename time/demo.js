@@ -95,8 +95,12 @@
   const revision = s => 'r' + s.n
   const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } })
   const keep = s => { const r = revision(s); if (!s.old.some(x => x.revision === r)) s.old.unshift({ revision: r, at: new Date().toISOString(), data: structuredClone(s.data) }); const { data, ...info } = s.old[0]; return info }
+  // With keepEdits on in shared/config.js, plans stay in this browser.
+  const shelf = globalThis.personalOS?.keepEdits ? 'personalos.time' : ''
+  if (shelf) try { for (const [kind, data] of Object.entries(JSON.parse(localStorage.getItem(shelf)) || {})) store[kind].data = data } catch {}
   const save = (s, data) => {
-    s.data = data; s.n++; return reply({ revision: revision(s), backup: keep(s) }) }
+    s.data = data; s.n++;
+    if (shelf) localStorage.setItem(shelf, JSON.stringify({ workspace: store.workspace.data, views: store.views.data })); return reply({ revision: revision(s), backup: keep(s) }) }
   async function serve(url, init) {
     const path = url.pathname.slice(url.pathname.indexOf('/api/') + 5), body = init?.body ? JSON.parse(init.body) : null
     if (path === 'plan') return reply(plan)
